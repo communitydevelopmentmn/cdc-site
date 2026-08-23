@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('armhs-theme');
+      if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
+    } catch (e) {}
+  })();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Housing Support | Community Development Center</title>
+<meta name="description" content="Housing support from Community Development Center: public and low-income housing help, emergency assistance for move-in costs, waiver navigation for customized living, and eviction prevention.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="crisis-bar">
+  In crisis or need immediate help? Call or text <a href="tel:988">988</a> (Suicide &amp; Crisis Lifeline) or call <a href="tel:911">911</a>.
+</div>
+
+<header class="site-header">
+  <div class="header-row">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">CDC</span>
+      <span class="brand-text">
+        <span class="brand-name">Community Development Center</span>
+        <span class="brand-sub">Saint Paul, MN</span>
+      </span>
+    </a>
+
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="program.html">Program</a>
+      <a href="housing.html" class="active">Housing</a>
+      <a href="about.html">About Us</a>
+      <a href="careers.html">Careers</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="theme-toggle" aria-label="Toggle light and dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+
+      <div class="desktop-only">
+        <a href="tel:6127139281" class="btn btn-outline">612-713-9281</a>
+        <a href="contact.html#referral-form" class="btn btn-primary">Request a Referral</a>
+      </div>
+
+      <button class="hamburger" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="program.html">Program</a>
+    <a href="housing.html" class="active">Housing</a>
+    <a href="about.html">About Us</a>
+    <a href="careers.html">Careers</a>
+    <a href="contact.html">Contact</a>
+    <div class="mobile-actions">
+      <a href="tel:6127139281" class="btn btn-outline btn-block">612-713-9281</a>
+      <a href="contact.html#referral-form" class="btn btn-primary btn-block">Request a Referral</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" style="padding-bottom:48px;">
+    <div class="container">
+      <div class="reveal in-view" style="max-width:760px;">
+        <span class="eyebrow">Housing Support</span>
+        <h1>Help getting into housing — and help staying there</h1>
+        <p>Stable housing is often the foundation everything else is built on. We help clients find and keep housing through public housing access, move-in assistance, waiver navigation for customized living, and eviction prevention.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="housing-support">
+    <div class="container two-col">
+      <div class="reveal">
+        <span class="eyebrow">Getting Into Housing</span>
+        <h2>Public &amp; low-income housing assistance</h2>
+        <p>We help clients apply for public housing and connect with our housing support group focused on low-income housing options. That includes help understanding waitlists and applications, gathering documentation, and following up with housing authorities and property managers.</p>
+      </div>
+      <div class="reveal">
+        <div class="card">
+          <h3>What this looks like</h3>
+          <ul style="color:var(--text-muted); padding-left:20px; margin:0;">
+            <li style="margin-bottom:10px;">Identifying public and low-income housing options a client may qualify for</li>
+            <li style="margin-bottom:10px;">Support through housing applications and waitlists</li>
+            <li style="margin-bottom:10px;">Housing Support Group sessions focused on finding and keeping low-income housing</li>
+            <li>Coordination with housing authorities and property managers</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="container two-col">
+      <div class="reveal">
+        <div class="card">
+          <div class="icon-badge">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <h3>Who this can help</h3>
+          <p>Clients who are moving into a new place, but don't have enough saved for the upfront cost of getting the keys.</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Move-In Costs</span>
+        <h2>Emergency assistance for application fees, deposits &amp; first month's rent</h2>
+        <p>Even when housing is available, the upfront cost of moving in — application fees, a security deposit, first month's rent — can be the thing standing in the way. We help eligible clients access county emergency assistance funds to cover these costs, and manage the paperwork and coordination with the county on the client's behalf.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="waivers">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Customized Living</span>
+        <h2>Waiver navigation: CADI &amp; Elderly Waiver</h2>
+        <p>For clients who qualify for a higher level of housing support — customized living — we help them get connected to the right Medicaid waiver, and guide them through the application and enrollment process.</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card reveal">
+          <div class="icon-badge">Under 55</div>
+          <h3>CADI Waiver</h3>
+          <p>For clients under 55, we help identify eligibility for the CADI (Community Access for Disability Inclusion) waiver and support the application process for customized living arrangements.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon-badge">55+</div>
+          <h3>Elderly Waiver</h3>
+          <p>For clients 55 and older, we help identify eligibility for the Elderly Waiver and support the application process for customized living arrangements suited to their needs.</p>
+        </div>
+      </div>
+      <p style="max-width:760px; margin-top:28px;" class="reveal">This support is available whether a client is finishing treatment, currently in treatment, or coming directly off the street after experiencing homelessness — wherever someone is starting from, we help figure out the right next step.</p>
+    </div>
+  </section>
+
+  <section id="eviction-prevention" class="section-alt">
+    <div class="container two-col">
+      <div class="reveal">
+        <span class="eyebrow">Staying Housed</span>
+        <h2>Eviction prevention</h2>
+        <p>For clients facing eviction, we help intervene before it happens. This support is available to clients who qualify with a mental health diagnosis that meets ARMHS requirements — we work with landlords, courts, and county resources to try to keep clients in their homes.</p>
+      </div>
+      <div class="reveal">
+        <div class="card">
+          <h3>Eligibility</h3>
+          <ul style="color:var(--text-muted); padding-left:20px; margin:0;">
+            <li style="margin-bottom:10px;">A qualifying mental health diagnosis, consistent with ARMHS eligibility requirements</li>
+            <li style="margin-bottom:10px;">An active or pending eviction situation</li>
+            <li>Willingness to work with our team on a plan to stabilize housing</li>
+          </ul>
+          <a href="contact.html#referral-form" class="btn btn-primary" style="margin-top:16px;">Request Help Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="cta-banner reveal">
+        <h2>Housing questions don't wait — neither do we.</h2>
+        <p>Reach out and we'll help figure out which type of housing support fits your situation.</p>
+        <div class="hero-actions" style="justify-content:center;">
+          <a href="contact.html#referral-form" class="btn" style="background:#F2FBF5;color:var(--accent-dark);">Request a Referral</a>
+          <a href="tel:6127139281" class="btn btn-outline">Call 612-713-9281</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:14px;">
+          <span class="brand-mark">CDC</span>
+          <span class="brand-text">
+            <span class="brand-name">Community Development Center</span>
+            <span class="brand-sub">Saint Paul, MN</span>
+          </span>
+        </div>
+        <p>Helping adults across the Twin Cities build independent living skills and stable housing through Adult Rehabilitative Mental Health Services (ARMHS) and housing support.</p>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="program.html">Program</a></li>
+          <li><a href="housing.html">Housing</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul class="footer-links">
+          <li><a href="program.html#armhs">ARMHS</a></li>
+          <li><a href="program.html#addiction-education">Addiction Education</a></li>
+          <li><a href="housing.html#housing-support">Housing Support</a></li>
+          <li><a href="housing.html#waivers">Waiver Navigation</a></li>
+          <li><a href="housing.html#eviction-prevention">Eviction Prevention</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="footer-links">
+          <li>2233 University Avenue W, STE 320<br>Saint Paul, MN 55114</li>
+          <li><a href="tel:6127139281">612-713-9281 ext. 101</a></li>
+          <li>Fax: 612-445-7985</li>
+          <li><a href="mailto:admin@communitydevelopment.center">admin@communitydevelopment.center</a></li>
+          <li>Mon–Fri, 9:00 AM – 5:00 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Community Development Center. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<button id="back-to-top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>

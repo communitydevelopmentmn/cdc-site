@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('armhs-theme');
+      if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
+    } catch (e) {}
+  })();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community Development Center | ARMHS &amp; Housing Support — Saint Paul, MN</title>
+<meta name="description" content="Community Development Center provides Adult Rehabilitative Mental Health Services (ARMHS) and housing support to adults across the Twin Cities, helping build independent living skills and stable housing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="crisis-bar">
+  In crisis or need immediate help? Call or text <a href="tel:988">988</a> (Suicide &amp; Crisis Lifeline) or call <a href="tel:911">911</a>.
+</div>
+
+<header class="site-header">
+  <div class="header-row">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">CDC</span>
+      <span class="brand-text">
+        <span class="brand-name">Community Development Center</span>
+        <span class="brand-sub">Saint Paul, MN</span>
+      </span>
+    </a>
+
+    <nav class="main-nav">
+      <a href="index.html" class="active">Home</a>
+      <a href="program.html">Program</a>
+      <a href="housing.html">Housing</a>
+      <a href="about.html">About Us</a>
+      <a href="careers.html">Careers</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="theme-toggle" aria-label="Toggle light and dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+
+      <div class="desktop-only">
+        <a href="tel:6127139281" class="btn btn-outline">612-713-9281</a>
+        <a href="contact.html#referral-form" class="btn btn-primary">Request a Referral</a>
+      </div>
+
+      <button class="hamburger" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu">
+    <a href="index.html" class="active">Home</a>
+    <a href="program.html">Program</a>
+    <a href="housing.html">Housing</a>
+    <a href="about.html">About Us</a>
+    <a href="careers.html">Careers</a>
+    <a href="contact.html">Contact</a>
+    <div class="mobile-actions">
+      <a href="tel:6127139281" class="btn btn-outline btn-block">612-713-9281</a>
+      <a href="contact.html#referral-form" class="btn btn-primary btn-block">Request a Referral</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="reveal in-view">
+        <span class="eyebrow">Adult Rehabilitative Mental Health Services · Twin Cities</span>
+        <h1>Steady, skills-based support for independent living — right here in Saint Paul.</h1>
+        <p>Community Development Center helps adults living with mental illness build the everyday skills, community connections, and stable housing that make independence possible. We are not a therapy or clinical treatment provider — our ARMHS specialists work alongside your treatment team, focused on day-to-day living skills, not clinical care.</p>
+        <div class="hero-actions">
+          <a href="contact.html#referral-form" class="btn btn-primary btn-large">Request a Referral</a>
+          <a href="tel:6127139281" class="btn btn-outline btn-large">Call 612-713-9281</a>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="hero-art">
+          <span>[Placeholder — team or office photo]</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">What We Do</span>
+        <h2>Practical support, built around each person</h2>
+        <p>Our services are designed for adults with a qualifying mental health diagnosis who want more independence — in their homes, their routines, and their communities.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card reveal">
+          <div class="icon-badge">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a5 5 0 0 1 5 5v2a5 5 0 0 1-10 0V7a5 5 0 0 1 5-5z"/><path d="M6 21v-1a6 6 0 0 1 12 0v1"/></svg>
+          </div>
+          <h3>ARMHS</h3>
+          <p>Adult Rehabilitative Mental Health Services — one-on-one skill building for daily living, community integration, and medication education.</p>
+          <a href="program.html#armhs">Learn about ARMHS →</a>
+        </div>
+        <div class="card reveal">
+          <div class="icon-badge">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>
+          </div>
+          <h3>Housing Support</h3>
+          <p>Help getting into public and low-income housing, navigating waivers for customized living, and staying housed when eviction is a risk.</p>
+          <a href="housing.html">Learn about Housing Support →</a>
+        </div>
+        <div class="card reveal">
+          <div class="icon-badge">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6M12 22v-6M4.2 4.2l4.2 4.2M15.6 15.6l4.2 4.2M2 12h6M16 12h6M4.2 19.8l4.2-4.2M15.6 8.4l4.2-4.2"/></svg>
+          </div>
+          <h3>Addiction Education</h3>
+          <p>Education-focused groups that build understanding of substance use and its effects, in support of the goals in each person's plan.</p>
+          <a href="program.html#addiction-education">Learn about Addiction Education →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">How It Works</span>
+        <h2>From referral to ongoing support</h2>
+      </div>
+      <div class="grid grid-4">
+        <div class="card reveal">
+          <div class="icon-badge">1</div>
+          <h3>Referral</h3>
+          <p>You, a family member, or a professional submits a referral through our Contact page.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon-badge">2</div>
+          <h3>Intake &amp; Assessment</h3>
+          <p>We confirm eligibility, review diagnosis and insurance, and talk through what support looks like.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon-badge">3</div>
+          <h3>Individual Plan</h3>
+          <p>Your ARMHS specialist builds a plan around your goals — skills, housing, or both.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon-badge">4</div>
+          <h3>Ongoing Support</h3>
+          <p>Regular one-on-one visits track progress and adjust the plan as your needs change.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">In Their Words</span>
+        <h2>Stories from the people we support</h2>
+      </div>
+      <div class="grid grid-2">
+        <div class="card reveal">
+          <span class="placeholder-flag">Placeholder — add a real testimonial (with permission)</span>
+          <p style="font-style:italic;">"This space is reserved for a real client or family testimonial. Add a short quote here once you have someone's permission to share their story."</p>
+          <strong>— Name, relationship (e.g. client, family member)</strong>
+        </div>
+        <div class="card reveal">
+          <span class="placeholder-flag">Placeholder — add a real testimonial (with permission)</span>
+          <p style="font-style:italic;">"A second quote can go here — from a referral partner, county worker, or another professional you've worked with."</p>
+          <strong>— Name, organization</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="cta-banner reveal">
+        <h2>Ready to start a referral?</h2>
+        <p>Self-referrals, family referrals, and professional referrals are all welcome.</p>
+        <div class="hero-actions" style="justify-content:center;">
+          <a href="contact.html#referral-form" class="btn" style="background:#F2FBF5;color:var(--accent-dark);">Request a Referral</a>
+          <a href="tel:6127139281" class="btn btn-outline">Call 612-713-9281</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:14px;">
+          <span class="brand-mark">CDC</span>
+          <span class="brand-text">
+            <span class="brand-name">Community Development Center</span>
+            <span class="brand-sub">Saint Paul, MN</span>
+          </span>
+        </div>
+        <p>Helping adults across the Twin Cities build independent living skills and stable housing through Adult Rehabilitative Mental Health Services (ARMHS) and housing support.</p>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="program.html">Program</a></li>
+          <li><a href="housing.html">Housing</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul class="footer-links">
+          <li><a href="program.html#armhs">ARMHS</a></li>
+          <li><a href="program.html#addiction-education">Addiction Education</a></li>
+          <li><a href="housing.html#housing-support">Housing Support</a></li>
+          <li><a href="housing.html#waivers">Waiver Navigation</a></li>
+          <li><a href="housing.html#eviction-prevention">Eviction Prevention</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="footer-links">
+          <li>2233 University Avenue W, STE 320<br>Saint Paul, MN 55114</li>
+          <li><a href="tel:6127139281">612-713-9281 ext. 101</a></li>
+          <li>Fax: 612-445-7985</li>
+          <li><a href="mailto:admin@communitydevelopment.center">admin@communitydevelopment.center</a></li>
+          <li>Mon–Fri, 9:00 AM – 5:00 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Community Development Center. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<button id="back-to-top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
