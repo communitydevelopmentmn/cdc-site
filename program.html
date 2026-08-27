@@ -6,16 +6,23 @@
   (function () {
     try {
       var t = localStorage.getItem('armhs-theme');
-      if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
-    } catch (e) {}
+      if (t === 'dark') {
+        document.documentElement.removeAttribute('data-theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'light');
+    }
   })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Our Program | ARMHS &amp; Addiction Education — Community Development Center</title>
-<meta name="description" content="Adult Rehabilitative Mental Health Services (ARMHS) and Addiction Education from Community Development Center — skills-based, rehabilitative support, not clinical therapy.">
+<title>Our Program | ARMHS — Community Development Center</title>
+<meta name="description" content="Adult Rehabilitative Mental Health Services (ARMHS) from Community Development Center — skills-based, rehabilitative support, not clinical therapy, including support for ARMHS-eligible clients facing substance use challenges.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="logo-icon.png">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -27,7 +34,7 @@
 <header class="site-header">
   <div class="header-row">
     <a href="index.html" class="brand">
-      <span class="brand-mark">CDC</span>
+      <img class="brand-mark-img" src="logo-icon.svg" alt="Community Development Center logo">
       <span class="brand-text">
         <span class="brand-name">Community Development Center</span>
         <span class="brand-sub">Saint Paul, MN</span>
@@ -80,8 +87,8 @@
     <div class="container">
       <div class="reveal in-view" style="max-width:760px;">
         <span class="eyebrow">Our Program</span>
-        <h1>ARMHS and Addiction Education</h1>
-        <p>Both of our services are rehabilitative and educational — not clinical treatment or therapy. We work alongside any treatment team you already have, focused on the practical skills and understanding that support day-to-day independence.</p>
+        <h1>Adult Rehabilitative Mental Health Services (ARMHS)</h1>
+        <p>Our program is rehabilitative and educational — not clinical treatment or therapy. We work alongside any treatment team you already have, focused on the practical skills that support day-to-day independence, including help for ARMHS-eligible clients who are also facing substance use challenges.</p>
       </div>
     </div>
   </section>
@@ -91,8 +98,9 @@
       <div class="reveal">
         <span class="eyebrow">Adult Rehabilitative Mental Health Services</span>
         <h2>ARMHS</h2>
-        <p>ARMHS is a Minnesota rehabilitative mental health service for adults with a qualifying mental health diagnosis. A Mental Health Practitioner or Rehabilitation Worker meets with you regularly — often in your home or community — to build the skills that make independent living more stable and sustainable.</p>
-        <p>ARMHS is not therapy. It doesn't replace your therapist, psychiatrist, or case manager — it works alongside them, translating treatment goals into everyday routines and habits.</p>
+        <p>ARMHS is a range of Minnesota rehabilitative mental health services designed to help adults develop and enhance psychiatric stability, social competencies, personal and emotional adjustment, and independent living and community skills.</p>
+        <p>ARMHS practitioners don't provide direct services like housekeeping, personal care, or transportation themselves. Instead, they connect clients with community and healthcare resources, teach them how to use those services and supports, and advocate for their needs — building skills in the areas of life essential for everyday, independent living when mental health symptoms have decreased someone's functioning.</p>
+        <p>Qualified ARMHS practitioners from Community Development Center typically meet with clients twice a week to develop a treatment plan built around each client's self-identified goals and recovery vision.</p>
         <div class="tag-list">
           <span class="tag">Adults 18+</span>
           <span class="tag">Qualifying mental health diagnosis</span>
@@ -103,18 +111,56 @@
       <div class="reveal">
         <div class="card">
           <h3>What ARMHS covers</h3>
-          <ul style="color:var(--text-muted); padding-left:20px; margin:0;">
-            <li style="margin-bottom:10px;"><strong style="color:var(--text);">Independent living skills</strong> — budgeting, meal planning, hygiene, transportation, keeping appointments.</li>
-            <li style="margin-bottom:10px;"><strong style="color:var(--text);">Community integration</strong> — connecting to community resources, social skills, education or employment support.</li>
-            <li style="margin-bottom:10px;"><strong style="color:var(--text);">Medication education</strong> — understanding prescribed medications and building routines that support adherence.</li>
-            <li><strong style="color:var(--text);">Symptom &amp; crisis planning</strong> — recognizing early warning signs, coping strategies, and a plan for tough moments.</li>
+          <ul style="color:var(--text-muted); padding-left:20px; margin:0; columns: 1;">
+            <li style="margin-bottom:8px;">Basic social and living skills</li>
+            <li style="margin-bottom:8px;">Coping with mental health symptoms</li>
+            <li style="margin-bottom:8px;">Accessing other mental health services</li>
+            <li style="margin-bottom:8px;">Advocating for your needs with health care providers</li>
+            <li style="margin-bottom:8px;">Medication education and monitoring</li>
+            <li style="margin-bottom:8px;">Interpersonal and self-advocacy skills</li>
+            <li style="margin-bottom:8px;">Parenting skills</li>
+            <li style="margin-bottom:8px;">Healthy socialization and leisure skills</li>
+            <li style="margin-bottom:8px;">Personal care and independent living</li>
+            <li style="margin-bottom:8px;">Financial resources and money management skills</li>
+            <li style="margin-bottom:8px;">Obtaining and maintaining housing</li>
+            <li style="margin-bottom:8px;">Obtaining and utilizing transportation</li>
+            <li style="margin-bottom:8px;">Employment readiness</li>
+            <li style="margin-bottom:8px;">Educational preparedness</li>
+            <li>Transitioning to community living after long-term treatment or hospitalization</li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section-alt">
+  <section class="section-alt" id="education-employment">
+    <div class="container two-col">
+      <div class="reveal">
+        <div class="card">
+          <div class="icon-badge">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>
+          </div>
+          <h3>A few places we help clients enroll</h3>
+          <div class="tag-list">
+            <span class="tag">Summit Academy OIC</span>
+            <span class="tag">Minneapolis College</span>
+            <span class="tag">Saint Paul College</span>
+            <span class="tag">Normandale Community College</span>
+            <span class="tag">Century College</span>
+          </div>
+          <p class="hint" style="margin-top:12px;">Public, independently operated schools — not run by or affiliated with Community Development Center. We help clients apply, enroll, and stay engaged.</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Education &amp; Employment</span>
+        <h2>Most of our clients are working toward school or a job</h2>
+        <p>For the large majority of the people we work with, ARMHS goals center on mental health stability alongside education and employment. That often means help enrolling in a workforce training program like Summit Academy OIC in Minneapolis, or in a Minnesota State community and technical college — Minneapolis College (formerly Minneapolis Community and Technical College, MCTC), Saint Paul College, and others across the Twin Cities.</p>
+        <p>Practitioners help with the practical steps — applications, financial aid paperwork, class schedules, transportation to campus — and keep working with clients once they're enrolled, since staying in school or employed is its own ongoing skill.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">Getting Started</span>
@@ -133,8 +179,8 @@
         </div>
         <div class="card reveal">
           <div class="icon-badge">3</div>
-          <h3>Regular Visits</h3>
-          <p>Ongoing one-on-one sessions, typically in your home or community, at a pace that fits your life.</p>
+          <h3>Twice-Weekly Visits</h3>
+          <p>Ongoing one-on-one sessions, typically twice a week in your home or community.</p>
         </div>
         <div class="card reveal">
           <div class="icon-badge">4</div>
@@ -145,21 +191,21 @@
     </div>
   </section>
 
-  <section id="addiction-education">
+  <section id="substance-use-support" class="section-alt">
     <div class="container two-col">
       <div class="reveal">
         <div class="card">
           <div class="icon-badge">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6M12 22v-6M4.2 4.2l4.2 4.2M15.6 15.6l4.2 4.2M2 12h6M16 12h6M4.2 19.8l4.2-4.2M15.6 8.4l4.2-4.2"/></svg>
           </div>
-          <h3>Format</h3>
-          <p>Offered in group and individual formats depending on need. Sessions are educational and skills-focused — not a substance use treatment program.</p>
+          <h3>Part of your ARMHS plan</h3>
+          <p>This isn't a stand-alone treatment program — it's built into the one-on-one ARMHS support you already receive, for clients who qualify.</p>
         </div>
       </div>
       <div class="reveal">
-        <span class="eyebrow">Addiction Education</span>
-        <h2>Understanding substance use, in support of your goals</h2>
-        <p>For clients whose goals include understanding how substance use affects their health, relationships, or housing stability, our Addiction Education sessions build knowledge and practical coping tools. This is education, not addiction treatment or therapy — for clients who want or need clinical substance use treatment, we help connect them to the right licensed provider.</p>
+        <span class="eyebrow">Substance Use Support</span>
+        <h2>Support for clients also facing substance use challenges</h2>
+        <p>We don't run a separate addiction education or treatment program. But many of the adults we work with are also navigating substance use, and for clients who qualify for ARMHS based on a qualifying mental health diagnosis, your practitioner can build substance-use-related goals into your individual plan — connecting you to resources, coordinating with any treatment providers you already have, and building practical coping skills as part of your regular ARMHS visits. If you're looking specifically for licensed substance use disorder treatment, we can help connect you to the right provider.</p>
       </div>
     </div>
   </section>
@@ -184,7 +230,7 @@
     <div class="footer-grid">
       <div>
         <div class="brand" style="margin-bottom:14px;">
-          <span class="brand-mark">CDC</span>
+          <img class="brand-mark-img" src="logo-icon.svg" alt="Community Development Center logo">
           <span class="brand-text">
             <span class="brand-name">Community Development Center</span>
             <span class="brand-sub">Saint Paul, MN</span>
@@ -207,8 +253,8 @@
         <h4>Services</h4>
         <ul class="footer-links">
           <li><a href="program.html#armhs">ARMHS</a></li>
-          <li><a href="program.html#addiction-education">Addiction Education</a></li>
-          <li><a href="housing.html#housing-support">Housing Support</a></li>
+          <li><a href="program.html#substance-use-support">Substance Use Support</a></li>
+          <li><a href="housing.html#coordinated-entry">Coordinated Entry</a></li>
           <li><a href="housing.html#waivers">Waiver Navigation</a></li>
           <li><a href="housing.html#eviction-prevention">Eviction Prevention</a></li>
         </ul>

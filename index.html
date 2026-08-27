@@ -6,8 +6,14 @@
   (function () {
     try {
       var t = localStorage.getItem('armhs-theme');
-      if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
-    } catch (e) {}
+      if (t === 'dark') {
+        document.documentElement.removeAttribute('data-theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'light');
+    }
   })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,6 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="logo-icon.png">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -27,7 +34,7 @@
 <header class="site-header">
   <div class="header-row">
     <a href="index.html" class="brand">
-      <span class="brand-mark">CDC</span>
+      <img class="brand-mark-img" src="logo-icon.svg" alt="Community Development Center logo">
       <span class="brand-text">
         <span class="brand-name">Community Development Center</span>
         <span class="brand-sub">Saint Paul, MN</span>
@@ -88,8 +95,29 @@
         </div>
       </div>
       <div class="reveal">
-        <div class="hero-art">
-          <span>[Placeholder — team or office photo]</span>
+        <div class="hero-art" style="padding:0; overflow:hidden;">
+          <svg viewBox="0 0 400 300" width="100%" height="100%" role="img" aria-labelledby="heroArtTitle" xmlns="http://www.w3.org/2000/svg">
+            <title id="heroArtTitle">Illustration of a home and two people supporting one another, representing housing and community support</title>
+            <rect x="0" y="0" width="400" height="300" fill="var(--bg-alt)"/>
+            <path d="M0 232 Q200 210 400 232 L400 300 L0 300 Z" fill="var(--border)"/>
+            <circle cx="335" cy="66" r="34" fill="var(--accent2)" opacity="0.22"/>
+            <circle cx="38" cy="86" r="6" fill="var(--accent2)" opacity="0.7"/>
+            <circle cx="60" cy="64" r="3.5" fill="var(--accent2)" opacity="0.7"/>
+            <path d="M120 236 Q188 218 233 208" stroke="var(--accent2)" stroke-width="4" stroke-dasharray="2 11" stroke-linecap="round" fill="none"/>
+            <g>
+              <path d="M218 160 L290 106 L362 160 Z" fill="var(--accent-dark)"/>
+              <rect x="230" y="152" width="120" height="88" rx="6" fill="var(--card)" stroke="var(--accent-dark)" stroke-width="3"/>
+              <rect x="270" y="187" width="40" height="53" rx="4" fill="var(--accent)"/>
+              <rect x="245" y="172" width="22" height="22" rx="3" fill="var(--accent2)"/>
+              <rect x="313" y="172" width="22" height="22" rx="3" fill="var(--accent2)"/>
+            </g>
+            <g>
+              <path d="M60 240 Q60 200 90 200 Q120 200 120 240 Z" fill="var(--accent)"/>
+              <circle cx="90" cy="175" r="18" fill="var(--accent)"/>
+              <path d="M112 240 Q112 206 138 206 Q164 206 164 240 Z" fill="var(--accent-dark)"/>
+              <circle cx="138" cy="187" r="15" fill="var(--accent-dark)"/>
+            </g>
+          </svg>
         </div>
       </div>
     </div>
@@ -103,13 +131,13 @@
         <p>Our services are designed for adults with a qualifying mental health diagnosis who want more independence — in their homes, their routines, and their communities.</p>
       </div>
 
-      <div class="grid grid-3">
+      <div class="grid grid-2">
         <div class="card reveal">
           <div class="icon-badge">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a5 5 0 0 1 5 5v2a5 5 0 0 1-10 0V7a5 5 0 0 1 5-5z"/><path d="M6 21v-1a6 6 0 0 1 12 0v1"/></svg>
           </div>
           <h3>ARMHS</h3>
-          <p>Adult Rehabilitative Mental Health Services — one-on-one skill building for daily living, community integration, and medication education.</p>
+          <p>Adult Rehabilitative Mental Health Services — one-on-one skill building for daily living, community integration, and preparing for school and employment. For clients who qualify, this also includes support for substance use challenges as part of your plan.</p>
           <a href="program.html#armhs">Learn about ARMHS →</a>
         </div>
         <div class="card reveal">
@@ -117,16 +145,8 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>
           </div>
           <h3>Housing Support</h3>
-          <p>Help getting into public and low-income housing, navigating waivers for customized living, and staying housed when eviction is a risk.</p>
+          <p>Coordinated entry, Section 8, waiver-funded customized living, public housing, and market-rate housing — plus move-in help and eviction prevention.</p>
           <a href="housing.html">Learn about Housing Support →</a>
-        </div>
-        <div class="card reveal">
-          <div class="icon-badge">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6M12 22v-6M4.2 4.2l4.2 4.2M15.6 15.6l4.2 4.2M2 12h6M16 12h6M4.2 19.8l4.2-4.2M15.6 8.4l4.2-4.2"/></svg>
-          </div>
-          <h3>Addiction Education</h3>
-          <p>Education-focused groups that build understanding of substance use and its effects, in support of the goals in each person's plan.</p>
-          <a href="program.html#addiction-education">Learn about Addiction Education →</a>
         </div>
       </div>
     </div>
@@ -169,18 +189,21 @@
         <span class="eyebrow">In Their Words</span>
         <h2>Stories from the people we support</h2>
       </div>
-      <div class="grid grid-2">
+      <div class="grid grid-3">
         <div class="card reveal">
-          <span class="placeholder-flag">Placeholder — add a real testimonial (with permission)</span>
-          <p style="font-style:italic;">"This space is reserved for a real client or family testimonial. Add a short quote here once you have someone's permission to share their story."</p>
-          <strong>— Name, relationship (e.g. client, family member)</strong>
+          <p style="font-style:italic;">"All the staff here are amazing — so helpful and understanding. I was getting nowhere on my own trying to find stable housing, and I was in temporary housing within three weeks of starting the process here. Bishar has been a huge help, and still is. I can't say enough about this place — thank you to everyone who has helped me along the way!"</p>
+          <strong>— Angie Amundson, Google review</strong>
         </div>
         <div class="card reveal">
-          <span class="placeholder-flag">Placeholder — add a real testimonial (with permission)</span>
-          <p style="font-style:italic;">"A second quote can go here — from a referral partner, county worker, or another professional you've worked with."</p>
-          <strong>— Name, organization</strong>
+          <p style="font-style:italic;">"Community Development Center is a great place for people leaving facilities such as prison, jail, or rehab who need help with things like housing — both temporary and permanent — along with ARMHS services and a free government phone. They've helped me with all of the above, and I'm grateful for it."</p>
+          <strong>— Kevin Robertson, Google review</strong>
+        </div>
+        <div class="card reveal">
+          <p style="font-style:italic;">"This center is a great place to help those who are less fortunate. Community Development will fight for you and give you the best support possible when you're facing hardship. They're kind, they treat you like a human being, and they're understanding. I recommend this place to anyone facing poverty who needs assistance."</p>
+          <strong>— Hanson, Google review</strong>
         </div>
       </div>
+      <p class="hint reveal" style="text-align:center; margin-top:20px;">Shared from our Google Business reviews.</p>
     </div>
   </section>
 
@@ -204,7 +227,7 @@
     <div class="footer-grid">
       <div>
         <div class="brand" style="margin-bottom:14px;">
-          <span class="brand-mark">CDC</span>
+          <img class="brand-mark-img" src="logo-icon.svg" alt="Community Development Center logo">
           <span class="brand-text">
             <span class="brand-name">Community Development Center</span>
             <span class="brand-sub">Saint Paul, MN</span>
@@ -227,8 +250,8 @@
         <h4>Services</h4>
         <ul class="footer-links">
           <li><a href="program.html#armhs">ARMHS</a></li>
-          <li><a href="program.html#addiction-education">Addiction Education</a></li>
-          <li><a href="housing.html#housing-support">Housing Support</a></li>
+          <li><a href="program.html#substance-use-support">Substance Use Support</a></li>
+          <li><a href="housing.html#coordinated-entry">Coordinated Entry</a></li>
           <li><a href="housing.html#waivers">Waiver Navigation</a></li>
           <li><a href="housing.html#eviction-prevention">Eviction Prevention</a></li>
         </ul>

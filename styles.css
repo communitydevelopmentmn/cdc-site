@@ -176,6 +176,14 @@ header.site-header {
   flex-shrink: 0;
 }
 
+.brand-mark-img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+}
+
 .brand-text { display: flex; flex-direction: column; line-height: 1.25; }
 .brand-name { font-family: var(--font-heading); font-weight: 700; font-size: 1.02rem; }
 .brand-sub { font-size: 0.75rem; color: var(--text-muted); }
@@ -192,6 +200,7 @@ nav.main-nav a {
   font-size: 0.95rem;
   padding: 6px 2px;
   position: relative;
+  white-space: nowrap;
 }
 nav.main-nav a::after {
   content: "";

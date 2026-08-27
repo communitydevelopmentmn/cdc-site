@@ -7,7 +7,7 @@ The green values in `styles.css` (`--accent: #2FA35C`, `--accent2: #8BC34A`, etc
 ## Pages
 
 - `index.html` — Home
-- `program.html` — ARMHS + Addiction Education
+- `program.html` — ARMHS (including substance use support for ARMHS-eligible clients, folded into the program rather than offered as a separate service)
 - `housing.html` — Housing Support (public housing, move-in assistance, CADI/Elderly waiver navigation, eviction prevention)
 - `about.html` — About Us
 - `careers.html` — Careers
@@ -43,13 +43,24 @@ Every page repeats the same header/footer markup (no templating engine), so a si
 ## Content flagged for follow-up
 
 Search any page for the `placeholder-flag` label — the following spots are placeholders you should replace with real content before launch:
-- Home: team/office photo, both testimonials
+- Home: hero image is a custom SVG illustration (not a real photo — swap in an actual team/office photo whenever you have one; see "Home page hero image" below)
 - About Us: organization history, all three staff bios
 - Careers: both job postings, "Why Work Here" benefits
 
 Everything else (ARMHS description, housing services, contact info) reflects what you provided directly.
 
+## Logo
+
+`logo-icon.svg` (used in the header/footer brand mark) and `logo-icon.png` (used as the browser favicon) are the icon-only mark from your logo, with the "COMMUNITY DEVELOPMENT CENTER" wordmark removed — the company name still appears as text next to it, styled to match the site. The SVG was traced from the logo image you sent so it stays crisp at any size (header badge, favicon, or larger); if you have a true vector original (AI/EPS/SVG) from your designer, send it over and I can swap in the exact file.
+
+The header is arranged with the logo, company name, and location pinned to the far left, and the phone number and "Request a Referral" button pinned to the far right, with the page nav centered between them.
+
+## Home page hero image
+
+The hero image on the homepage is a custom illustration built directly in the page's HTML (an inline SVG of a house and two people, in your brand colors) — not a real photo, since I don't have access to an actual photo of your team or office. It's a placeholder in spirit even though it's not flagged with `placeholder-flag` styling. Swap it for a real photo whenever you have one: replace the `<svg>...</svg>` block inside the `.hero-art` div in `index.html` with an `<img src="..." alt="...">` tag pointing at your photo file.
+
 ## Things intentionally left out
 
-- No mention of therapy or clinical treatment anywhere on the site, per your instruction — ARMHS and Addiction Education are both described as rehabilitative/educational, not clinical.
+- No mention of therapy or clinical treatment anywhere on the site, per your instruction — ARMHS is described as rehabilitative/educational, not clinical.
+- "Addiction Education" was removed as a named, stand-alone service (it isn't one you actually offer). Support for clients facing substance use challenges is now described as something folded into an ARMHS plan for clients who qualify — see `program.html#substance-use-support` — rather than as a separate program. This also updated: the homepage service cards (now 2, not 3), the "Which service are you interested in?" dropdown and "What are you seeking help with?" checkboxes on the referral form, and the Services list in every page's footer.
 - No Privacy Policy page was built (the original site had one at `/privacy-policy`) — let me know if you want one added.
