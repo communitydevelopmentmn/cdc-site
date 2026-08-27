@@ -1,35 +1,12 @@
 /* ==========================================================================
    Community Development Center — shared behavior
-   Theme toggle, mobile nav, scroll reveal, back-to-top, Netlify form AJAX
+   Mobile nav, scroll reveal, back-to-top, Netlify form AJAX
    ========================================================================== */
 
 (function () {
   "use strict";
 
-  /* ---------- Theme toggle ---------- */
-  var THEME_KEY = "armhs-theme";
-
-  function setTheme(theme) {
-    if (theme === "light") {
-      document.documentElement.setAttribute("data-theme", "light");
-    } else {
-      document.documentElement.removeAttribute("data-theme");
-    }
-    try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* ignore */ }
-  }
-
-  function currentTheme() {
-    return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
-  }
-
   document.addEventListener("DOMContentLoaded", function () {
-    var toggles = document.querySelectorAll(".theme-toggle");
-    toggles.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        setTheme(currentTheme() === "light" ? "dark" : "light");
-      });
-    });
-
     /* ---------- Mobile hamburger menu ---------- */
     var hamburger = document.querySelector(".hamburger");
     var mobileMenu = document.querySelector(".mobile-menu");

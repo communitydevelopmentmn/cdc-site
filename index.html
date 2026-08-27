@@ -2,20 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script>
-  (function () {
-    try {
-      var t = localStorage.getItem('armhs-theme');
-      if (t === 'dark') {
-        document.documentElement.removeAttribute('data-theme');
-      } else {
-        document.documentElement.setAttribute('data-theme', 'light');
-      }
-    } catch (e) {
-      document.documentElement.setAttribute('data-theme', 'light');
-    }
-  })();
-</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Community Development Center | ARMHS &amp; Housing Support — Saint Paul, MN</title>
 <meta name="description" content="Community Development Center provides Adult Rehabilitative Mental Health Services (ARMHS) and housing support to adults across the Twin Cities, helping build independent living skills and stable housing.">
@@ -51,11 +37,6 @@
     </nav>
 
     <div class="header-actions">
-      <button class="theme-toggle" aria-label="Toggle light and dark theme">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      </button>
-
       <div class="desktop-only">
         <a href="tel:6127139281" class="btn btn-outline">612-713-9281</a>
         <a href="contact.html#referral-form" class="btn btn-primary">Request a Referral</a>
