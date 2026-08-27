@@ -2,7 +2,11 @@
 
 Static site (HTML/CSS/JS, no build step) for Community Development Center, built to mirror the structure and mechanics of watershedbehavioralhealth.com — reskinned with a forest/emerald green palette (matched to CDC's logo family) and rewritten ARMHS + housing content.
 
-The green values in `styles.css` (`--accent: #2FA35C`, `--accent2: #8BC34A`, etc.) are a close placeholder built around a standard forest green — they weren't sampled from the actual logo file. Send over the logo image if you want the exact hex values fine-tuned to match it precisely.
+The site loads with a white theme by default; the toggle in the header switches to a forest-green theme (`--bg: #14532D` and related tokens in `styles.css`) built around the teal in your logo. Earlier drafts of the green theme were nearly black — it's now a clearly green background with text/buttons re-checked for contrast. Send over a true logo file if you want these hex values fine-tuned to match it exactly.
+
+## Header layout at different screen widths
+
+The header (logo + name/location on the far left, page nav centered, phone + "Request a Referral" on the far right — matching watershedbehavioralhealth.com) now stays in that full inline layout down to about 1280px wide, so it shows correctly on common laptop screens (1280, 1366, 1440, and up). Below ~1280px it collapses into the hamburger menu instead of overlapping. If you ever add a 7th nav item or a longer phone/button label, re-check this breakpoint (`@media (max-width: 1279px)` near the bottom of the header rules in `styles.css`) since it's sized to the current content.
 
 ## Pages
 

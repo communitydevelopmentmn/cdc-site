@@ -1,19 +1,21 @@
 /* ==========================================================================
    Community Development Center — shared stylesheet
-   Forest/emerald green theme (matched to CDC logo) — dark default, light toggle
+   White theme by default; the toggle switches to a forest-green theme
+   (matched to CDC's logo colors). See the inline script in each page's
+   <head> for the white-by-default logic, and script.js for the toggle.
    ========================================================================== */
 
 :root {
-  /* Dark theme (default) */
-  --bg: #0D1712;
-  --bg-alt: #121F18;
-  --card: #16261C;
-  --accent: #2FA35C;
+  /* Green theme (default) — a real forest green, not near-black */
+  --bg: #14532D;
+  --bg-alt: #175E34;
+  --card: #1C6B3B;
+  --accent: #4FCB7E;
   --accent-dark: #1F7A44;
-  --accent2: #8BC34A;
+  --accent2: #9ED356;
   --text: #EAF3ED;
-  --text-muted: #9DB3A7;
-  --border: rgba(255,255,255,0.10);
+  --text-muted: #B9D2C4;
+  --border: rgba(255,255,255,0.14);
 
   --on-accent: #0D1712;
   --shadow: 0 12px 32px rgba(0,0,0,0.35);
@@ -145,7 +147,7 @@ header.site-header {
 .header-row {
   max-width: 1400px;
   margin: 0 auto;
-  padding: 14px 24px;
+  padding: 14px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -155,7 +157,7 @@ header.site-header {
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   flex-shrink: 0;
   color: var(--text);
 }
@@ -190,7 +192,7 @@ header.site-header {
 
 nav.main-nav {
   display: flex;
-  gap: 30px;
+  gap: 18px;
   flex: 1;
   justify-content: center;
 }
@@ -218,7 +220,7 @@ nav.main-nav a.active::after { transform: scaleX(1); }
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   flex-shrink: 0;
 }
 
@@ -253,7 +255,8 @@ nav.main-nav a.active::after { transform: scaleX(1); }
   cursor: pointer;
 }
 
-.desktop-only { display: flex; align-items: center; gap: 12px; }
+.desktop-only { display: flex; align-items: center; gap: 10px; }
+.desktop-only .btn { padding: 10px 16px; font-size: 0.9rem; white-space: nowrap; }
 
 .mobile-menu {
   display: none;
@@ -278,9 +281,12 @@ nav.main-nav a.active::after { transform: scaleX(1); }
   margin-top: 14px;
 }
 
-/* Breakpoint: collapse nav/phone/CTA into hamburger below 1440px.
-   A single breakpoint avoids elements overlapping at in-between widths. */
-@media (max-width: 1439px) {
+/* Breakpoint: collapse nav/phone/CTA into hamburger below 1280px.
+   A single breakpoint avoids elements overlapping at in-between widths.
+   Tightened header spacing (see .brand/.header-row/nav.main-nav/.desktop-only
+   above) keeps the full inline layout fitting down to ~1280px, so it still
+   shows on common laptop screens (1280/1366/1440) instead of only very wide ones. */
+@media (max-width: 1279px) {
   nav.main-nav { display: none; }
   .desktop-only { display: none; }
   .hamburger { display: flex; }
