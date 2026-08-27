@@ -28,14 +28,14 @@ The header (logo + name/location on the far left, page nav centered, phone + "Re
 
 **4. Point a real domain at it** (optional). In your registrar's DNS, add an A record for the apex domain pointing at Netlify's load-balancer IP and a CNAME for `www` pointing at your `*.netlify.app` address — Netlify's Domain settings screen shows the exact current values and auto-provisions free HTTPS once DNS resolves.
 
-## Turning on the referral form
+## Turning on the forms
 
-This needs two manual steps the first time — easy to miss:
+There are four Netlify Forms on the site now: the referral form on `contact.html` ("assessment-request"), plus three job application forms on `careers.html` — "application-front-desk", "application-mhp", and "application-supervisor". Whenever a form is added or changed, Netlify needs a rescan:
 
-1. In the Netlify dashboard, go to **Forms** in the sidebar and click **Enable form detection** (off by default on new projects).
-2. Trigger one fresh deploy afterward: **Deploys → Trigger deploy → Deploy project without cache**, so Netlify actually rescans the pages and registers the form. It should then show up listed under Forms as "assessment-request".
+1. In the Netlify dashboard, go to **Forms** in the sidebar and click **Enable form detection** (off by default on new projects — skip this step if you already turned it on).
+2. Trigger a fresh deploy: **Deploys → Trigger deploy → Deploy project without cache**, so Netlify actually rescans the pages and registers every form. All four should then show up listed under Forms.
 
-Then, under **Project configuration → Notifications → Form submission notifications → Add notification → Email notification**, choose "New form submission," enter the inbox that should receive referrals (e.g. `admin@communitydevelopment.center`), and save — this is free. Test it by submitting the live form once and confirming both the on-page "thank you" message and the actual email arrive.
+Then, for **each** of the four forms, go to **Project configuration → Notifications → Form submission notifications → Add notification → Email notification**, choose "New form submission," pick that specific form from the dropdown, and enter the inbox that should receive it (e.g. `admin@communitydevelopment.center` for all of them, or a different inbox per role if you'd rather route applications separately) — this is free. Test each one by submitting the live form once and confirming both the on-page "thank you" message and the actual email arrive.
 
 ## Editing content later
 
@@ -49,7 +49,7 @@ Every page repeats the same header/footer markup (no templating engine), so a si
 Search any page for the `placeholder-flag` label — the following spots are placeholders you should replace with real content before launch:
 - Home: hero image is a custom SVG illustration (not a real photo — swap in an actual team/office photo whenever you have one; see "Home page hero image" below)
 - About Us: organization history, all three staff bios
-- Careers: both job postings, "Why Work Here" benefits
+- Careers: "Why Work Here" benefits (the three job postings and their application forms are real — see "Job application forms" below)
 
 Everything else (ARMHS description, housing services, contact info) reflects what you provided directly.
 
@@ -62,6 +62,19 @@ The header is arranged with the logo, company name, and location pinned to the f
 ## Home page hero image
 
 The hero image on the homepage is a custom illustration built directly in the page's HTML (an inline SVG of a house and two people, in your brand colors) — not a real photo, since I don't have access to an actual photo of your team or office. It's a placeholder in spirit even though it's not flagged with `placeholder-flag` styling. Swap it for a real photo whenever you have one: replace the `<svg>...</svg>` block inside the `.hero-art` div in `index.html` with an `<img src="..." alt="...">` tag pointing at your photo file.
+
+## Job application forms
+
+`careers.html` has three job cards (Front Desk Receptionist, Mental Health Practitioner, Clinical Supervisor - ARMHS), matching the postings you linked from your Indeed employer dashboard. Clicking a job's title reveals that role's own application form further down the page (all three forms exist on the page at once; JavaScript in `script.js` just shows/hides them, and only one is ever open at a time) and submits to its own Netlify Form — see "Turning on the forms" above for the setup steps those need.
+
+Every form starts with the same basic-information fields (name, date of birth, address, phone, email) plus a work-authorization question. The Mental Health Practitioner and Clinical Supervisor forms then add a qualifications section:
+
+- **Mental Health Practitioner** asks about education, and which of four qualification routes best describes the applicant's experience (4,000-hour route, 2,000-hour route, coursework route, or graduate-degree route), their **TrainLink Unique ID**, plus an open notes field for them to describe their background.
+- **Clinical Supervisor** asks about graduate degree, professional license/credential (LICSW, LPCC, LP, etc.), post-master's supervised hours, supervision experience, and their **TrainLink Unique ID**, plus the same kind of open notes field.
+
+Both of those forms link out to the Minnesota DHS TrainLink lookup tool (`https://pathlore.dhs.mn.gov/user_search/EmailSearch.aspx`) right under the Unique ID field, so an applicant who doesn't know their ID can look it up by email without leaving the page. There's also a heads-up about this at the top of the Careers page itself, above the job listings, so applicants know to have it ready before they start.
+
+**Please double-check this against current Minnesota DHS guidance before relying on it.** I built these qualification routes and fields from the ARMHS practitioner/MHP explanation you pasted into our conversation — I wasn't able to independently verify it against a live DHS source myself. Treat what applicants fill in here as a first-pass screening aid, not a compliance determination; your actual hiring/credentialing review should still confirm each candidate's qualification against the current rule text.
 
 ## Things intentionally left out
 

@@ -135,7 +135,7 @@
         <p>Fields marked <span style="color:var(--accent);">*</span> are required. Submitting this form does not guarantee enrollment — our team will follow up to confirm eligibility.</p>
 
         <div class="form-card">
-          <form name="assessment-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="assessment-form">
+          <form name="assessment-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="assessment-form" class="ajax-form">
             <input type="hidden" name="form-name" value="assessment-request">
             <p class="hp-field">
               <label>Don't fill this out if you're human: <input name="bot-field" /></label>
@@ -317,8 +317,8 @@
 
             <button type="submit" class="btn btn-primary btn-block btn-large">Submit Referral Request</button>
 
-            <div id="form-success">Thank you — we've received your referral request and will follow up soon.</div>
-            <div id="form-error">Something went wrong submitting the form. Please try again, or call us directly at 612-713-9281 ext. 101.</div>
+            <div id="form-success" class="form-success">Thank you — we've received your referral request and will follow up soon.</div>
+            <div id="form-error" class="form-error">Something went wrong submitting the form. Please try again, or call us directly at 612-713-9281 ext. 101.</div>
           </form>
         </div>
       </div>

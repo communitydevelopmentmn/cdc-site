@@ -416,6 +416,7 @@ input[type="text"],
 input[type="email"],
 input[type="tel"],
 input[type="date"],
+input[type="number"],
 select,
 textarea {
   width: 100%;
@@ -458,6 +459,40 @@ fieldset legend {
 .conditional-field { display: none; margin-top: 14px; }
 .conditional-field.visible { display: block; }
 
+/* ---------- Job application panels (Careers page) ---------- */
+.application-panel { display: none; scroll-margin-top: 24px; }
+.application-panel.visible { display: block; }
+.apply-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  margin-bottom: 18px;
+}
+.apply-back:hover { color: var(--accent); }
+.job-card-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.job-card-actions .btn { font-size: 0.85rem; padding: 9px 16px; }
+
+.job-title-trigger {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  color: var(--text);
+  cursor: pointer;
+}
+.job-title-trigger:hover,
+.job-title-trigger:focus-visible { color: var(--accent); text-decoration: underline; }
+
 /* Honeypot — hidden from humans, visible to bots that fill every field */
 .hp-field {
   position: absolute;
@@ -468,16 +503,16 @@ fieldset legend {
   overflow: hidden;
 }
 
-#form-success, #form-error {
+#form-success, #form-error, .form-success, .form-error {
   display: none;
   border-radius: var(--radius-sm);
   padding: 16px 18px;
   margin-top: 16px;
   font-size: 0.92rem;
 }
-#form-success { background: rgba(139,195,74,0.14); border: 1px solid var(--accent2); color: var(--text); }
+#form-success, .form-success { background: rgba(139,195,74,0.14); border: 1px solid var(--accent2); color: var(--text); }
 /* Error uses a fixed red, independent of the brand's green accents, so success/error stay visually distinct */
-#form-error { background: rgba(217,83,79,0.14); border: 1px solid #D9534F; color: var(--text); }
+#form-error, .form-error { background: rgba(217,83,79,0.14); border: 1px solid #D9534F; color: var(--text); }
 
 /* ---------- Contact / Visit Us ---------- */
 .contact-grid {

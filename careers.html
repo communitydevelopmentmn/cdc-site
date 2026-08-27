@@ -69,31 +69,456 @@
       <div class="reveal in-view" style="max-width:760px;">
         <span class="eyebrow">Careers</span>
         <h1>Build a career that shows up for people</h1>
-        <p>We're always glad to hear from Mental Health Practitioners, Rehabilitation Workers, and housing specialists who want to do steady, relationship-based work in the Twin Cities.</p>
+        <p>We're currently hiring for the roles below. Each one has its own short application — pick a position to see the full details and apply directly.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="current-openings">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Open Positions</span>
+        <h2>Current openings</h2>
+        <p>We're looking for people who are genuinely committed to helping others build better lives — not just filling a role. If that's you, we'd love to hear from you.</p>
+        <p class="hint">Applying for Mental Health Practitioner or Clinical Supervisor? You'll need your TrainLink Unique ID — look it up by email on the <a href="https://pathlore.dhs.mn.gov/user_search/EmailSearch.aspx" target="_blank" rel="noopener">Minnesota DHS TrainLink site ↗</a>.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card reveal">
+          <h3><button type="button" class="job-title-trigger apply-trigger" data-target="apply-front-desk">Front Desk Receptionist</button></h3>
+          <p>Be the first friendly face clients and visitors meet at our Saint Paul office — greeting guests, answering phones, scheduling, and keeping the front office running smoothly.</p>
+          <p class="hint">Click the job title to view details and apply.</p>
+          <div class="job-card-actions">
+            <a href="https://employers.indeed.com/jobs/view?employerJobId=aXJpOi8vYXBpcy5pbmRlZWQuY29tL0VtcGxveWVySm9iLzE4OGRmMzBhLWE4YjEtNGZlYS05MDBkLTgxNGI0ZGYzNDg5ZA%3D%3D" class="btn btn-outline" target="_blank" rel="noopener">View on Indeed ↗</a>
+          </div>
+        </div>
+        <div class="card reveal">
+          <h3><button type="button" class="job-title-trigger apply-trigger" data-target="apply-mhp">Mental Health Practitioner</button></h3>
+          <p>Provide one-on-one ARMHS rehabilitative support to adults working on independent living skills, community integration, and housing stability, twice-weekly per client.</p>
+          <p class="hint">Click the job title to view details and apply.</p>
+          <div class="job-card-actions">
+            <a href="https://employers.indeed.com/jobs/view?employerJobId=aXJpOi8vYXBpcy5pbmRlZWQuY29tL0VtcGxveWVySm9iLzA5ZDQ3ZmI3LWJjYzItNDkxNy1iYmY2LTliYTNkMjg1M2I1Ng%3D%3D" class="btn btn-outline" target="_blank" rel="noopener">View on Indeed ↗</a>
+          </div>
+        </div>
+        <div class="card reveal">
+          <h3><button type="button" class="job-title-trigger apply-trigger" data-target="apply-supervisor">Clinical Supervisor - ARMHS</button></h3>
+          <p>Provide clinical supervision to our ARMHS practitioner team, oversee treatment plans, and help ensure every client's care meets Minnesota ARMHS standards.</p>
+          <p class="hint">Click the job title to view details and apply.</p>
+          <div class="job-card-actions">
+            <a href="https://employers.indeed.com/jobs/view?employerJobId=aXJpOi8vYXBpcy5pbmRlZWQuY29tL0VtcGxveWVySm9iL2RmMThkOTRjLWZlMmMtNGJlZi1iMDRjLTlmYWI5YmM3OTcxMw%3D%3D" class="btn btn-outline" target="_blank" rel="noopener">View on Indeed ↗</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <section>
     <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Open Positions</span>
-        <h2>Current openings</h2>
-      </div>
-      <div class="grid grid-2">
-        <div class="card reveal">
-          <span class="placeholder-flag">Placeholder — add real job posting</span>
-          <h3>ARMHS Mental Health Practitioner</h3>
-          <p>Provide one-on-one rehabilitative support to adults working on independent living skills. Add real requirements, schedule, and pay range here.</p>
-          <a href="contact.html#referral-form" class="hint">Replace with a link to your applicant tracking system or an application email.</a>
+
+      <!-- ===================== Front Desk Receptionist ===================== -->
+      <div class="application-panel" id="apply-front-desk">
+        <a class="apply-back" href="#current-openings">&larr; Back to all openings</a>
+        <div class="section-head">
+          <span class="eyebrow">Apply</span>
+          <h2>Front Desk Receptionist</h2>
+          <p>Fields marked <span style="color:var(--accent);">*</span> are required. You can also <a href="https://employers.indeed.com/jobs/view?employerJobId=aXJpOi8vYXBpcy5pbmRlZWQuY29tL0VtcGxveWVySm9iLzE4OGRmMzBhLWE4YjEtNGZlYS05MDBkLTgxNGI0ZGYzNDg5ZA%3D%3D" target="_blank" rel="noopener">view the full posting on Indeed ↗</a>.</p>
         </div>
-        <div class="card reveal">
-          <span class="placeholder-flag">Placeholder — add real job posting</span>
-          <h3>Housing Support Specialist</h3>
-          <p>Help clients navigate public housing, county emergency assistance, and waiver applications. Add real requirements, schedule, and pay range here.</p>
-          <a href="contact.html#referral-form" class="hint">Replace with a link to your applicant tracking system or an application email.</a>
+        <div class="form-card">
+          <form name="application-front-desk" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="ajax-form">
+            <input type="hidden" name="form-name" value="application-front-desk">
+            <p class="hp-field">
+              <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+            </p>
+
+            <fieldset>
+              <legend>Your Information</legend>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="fd-full-name">Full Name *</label>
+                  <input type="text" id="fd-full-name" name="Full Name" required>
+                </div>
+                <div class="form-group">
+                  <label for="fd-dob">Date of Birth *</label>
+                  <input type="date" id="fd-dob" name="Date of Birth" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="fd-phone">Phone *</label>
+                  <input type="tel" id="fd-phone" name="Phone" required>
+                </div>
+                <div class="form-group">
+                  <label for="fd-email">Email *</label>
+                  <input type="email" id="fd-email" name="Email" required>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Address</legend>
+              <div class="form-group">
+                <label for="fd-street">Street Address *</label>
+                <input type="text" id="fd-street" name="Street Address" required>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="fd-city">City *</label>
+                  <input type="text" id="fd-city" name="City" required>
+                </div>
+                <div class="form-group">
+                  <label for="fd-state">State *</label>
+                  <input type="text" id="fd-state" name="State" value="MN" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="fd-zip">ZIP Code *</label>
+                <input type="text" id="fd-zip" name="ZIP Code" required>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Eligibility &amp; Availability</legend>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="fd-authorized">Legally authorized to work in the U.S.? *</label>
+                  <select id="fd-authorized" name="Authorized to Work in US" required>
+                    <option value="">Select one</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="fd-start-date">Desired start date</label>
+                  <input type="date" id="fd-start-date" name="Desired Start Date">
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Experience</legend>
+              <div class="form-group">
+                <label for="fd-experience">Relevant front desk, administrative, or customer service experience *</label>
+                <textarea id="fd-experience" name="Relevant Experience" required placeholder="Tell us about front desk, scheduling, phone, or customer-facing experience you have."></textarea>
+              </div>
+              <div class="form-group">
+                <label for="fd-notes">Anything else you'd like us to know?</label>
+                <textarea id="fd-notes" name="Notes" placeholder="Optional"></textarea>
+              </div>
+            </fieldset>
+
+            <div class="form-group checkbox-row">
+              <input type="checkbox" id="fd-consent" name="Consent" value="Yes" required>
+              <label for="fd-consent">I consent to being contacted by Community Development Center about this application, and confirm the information above is accurate. *</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-large">Submit Application</button>
+
+            <div class="form-success">Thank you — we've received your application and will follow up soon.</div>
+            <div class="form-error">Something went wrong submitting the form. Please try again, or call us directly at 612-713-9281 ext. 101.</div>
+          </form>
         </div>
       </div>
+
+      <!-- ===================== Mental Health Practitioner ===================== -->
+      <div class="application-panel" id="apply-mhp">
+        <a class="apply-back" href="#current-openings">&larr; Back to all openings</a>
+        <div class="section-head">
+          <span class="eyebrow">Apply</span>
+          <h2>Mental Health Practitioner</h2>
+          <p>Fields marked <span style="color:var(--accent);">*</span> are required. You can also <a href="https://employers.indeed.com/jobs/view?employerJobId=aXJpOi8vYXBpcy5pbmRlZWQuY29tL0VtcGxveWVySm9iLzA5ZDQ3ZmI3LWJjYzItNDkxNy1iYmY2LTliYTNkMjg1M2I1Ng%3D%3D" target="_blank" rel="noopener">view the full posting on Indeed ↗</a>.</p>
+        </div>
+        <div class="form-card">
+          <form name="application-mhp" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="ajax-form">
+            <input type="hidden" name="form-name" value="application-mhp">
+            <p class="hp-field">
+              <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+            </p>
+
+            <fieldset>
+              <legend>Your Information</legend>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="mhp-full-name">Full Name *</label>
+                  <input type="text" id="mhp-full-name" name="Full Name" required>
+                </div>
+                <div class="form-group">
+                  <label for="mhp-dob">Date of Birth *</label>
+                  <input type="date" id="mhp-dob" name="Date of Birth" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="mhp-phone">Phone *</label>
+                  <input type="tel" id="mhp-phone" name="Phone" required>
+                </div>
+                <div class="form-group">
+                  <label for="mhp-email">Email *</label>
+                  <input type="email" id="mhp-email" name="Email" required>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Address</legend>
+              <div class="form-group">
+                <label for="mhp-street">Street Address *</label>
+                <input type="text" id="mhp-street" name="Street Address" required>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="mhp-city">City *</label>
+                  <input type="text" id="mhp-city" name="City" required>
+                </div>
+                <div class="form-group">
+                  <label for="mhp-state">State *</label>
+                  <input type="text" id="mhp-state" name="State" value="MN" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="mhp-zip">ZIP Code *</label>
+                <input type="text" id="mhp-zip" name="ZIP Code" required>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Eligibility &amp; Availability</legend>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="mhp-authorized">Legally authorized to work in the U.S.? *</label>
+                  <select id="mhp-authorized" name="Authorized to Work in US" required>
+                    <option value="">Select one</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="mhp-start-date">Desired start date</label>
+                  <input type="date" id="mhp-start-date" name="Desired Start Date">
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>ARMHS Practitioner Qualifications</legend>
+              <p class="hint" style="margin-top:-6px; margin-bottom:16px;">Minnesota ARMHS behavioral health practitioners can qualify through a few different routes — pick whichever best describes you below.</p>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="mhp-education">Highest level of education completed *</label>
+                  <select id="mhp-education" name="Highest Education" required>
+                    <option value="">Select one</option>
+                    <option value="high-school">High school / GED</option>
+                    <option value="some-college">Some college, no degree</option>
+                    <option value="associates">Associate's degree</option>
+                    <option value="bachelors">Bachelor's degree</option>
+                    <option value="masters-plus">Master's degree or higher</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="mhp-field-of-study">Degree / field of study</label>
+                  <input type="text" id="mhp-field-of-study" name="Field of Study" placeholder="e.g. BA Psychology">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="mhp-route">Which best describes your qualifying experience? *</label>
+                <select id="mhp-route" name="Qualification Route" required>
+                  <option value="">Select one</option>
+                  <option value="4000-hour">4,000+ hours providing services to people with mental illness or substance use disorders</option>
+                  <option value="2000-hour">2,000–3,999 hours of qualifying experience (working toward 4,000 under weekly supervision)</option>
+                  <option value="coursework">Coursework route (30 semester / 45 quarter hours in behavioral sciences or a related field, plus qualifying experience or practicum)</option>
+                  <option value="graduate-degree">Graduate degree in behavioral sciences or a related field</option>
+                  <option value="not-sure">Not sure / other</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="mhp-hours">Total hours of qualifying experience</label>
+                  <input type="number" id="mhp-hours" name="Qualifying Hours" min="0" placeholder="e.g. 4200">
+                </div>
+                <div class="form-group">
+                  <label for="mhp-supervised">Was/is this experience supervised?</label>
+                  <select id="mhp-supervised" name="Experience Supervised">
+                    <option value="">Select one</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                    <option value="not-applicable">Not applicable</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="mhp-trainlink">TrainLink Unique ID *</label>
+                <input type="text" id="mhp-trainlink" name="TrainLink Unique ID" required>
+                <p class="hint">Don't know your Unique ID? <a href="https://pathlore.dhs.mn.gov/user_search/EmailSearch.aspx" target="_blank" rel="noopener">Look it up by email on the Minnesota DHS TrainLink site ↗</a></p>
+              </div>
+              <div class="form-group">
+                <label for="mhp-notes">Notes — tell us about your education and experience accomplishments *</label>
+                <textarea id="mhp-notes" name="Qualification Notes" required placeholder="Describe your degree, relevant coursework, hours of experience, and where you gained them — this helps us understand how you meet ARMHS practitioner qualifications."></textarea>
+              </div>
+            </fieldset>
+
+            <div class="form-group checkbox-row">
+              <input type="checkbox" id="mhp-consent" name="Consent" value="Yes" required>
+              <label for="mhp-consent">I consent to being contacted by Community Development Center about this application, and confirm the information above is accurate. *</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-large">Submit Application</button>
+
+            <div class="form-success">Thank you — we've received your application and will follow up soon.</div>
+            <div class="form-error">Something went wrong submitting the form. Please try again, or call us directly at 612-713-9281 ext. 101.</div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ===================== Clinical Supervisor - ARMHS ===================== -->
+      <div class="application-panel" id="apply-supervisor">
+        <a class="apply-back" href="#current-openings">&larr; Back to all openings</a>
+        <div class="section-head">
+          <span class="eyebrow">Apply</span>
+          <h2>Clinical Supervisor - ARMHS</h2>
+          <p>Fields marked <span style="color:var(--accent);">*</span> are required. You can also <a href="https://employers.indeed.com/jobs/view?employerJobId=aXJpOi8vYXBpcy5pbmRlZWQuY29tL0VtcGxveWVySm9iL2RmMThkOTRjLWZlMmMtNGJlZi1iMDRjLTlmYWI5YmM3OTcxMw%3D%3D" target="_blank" rel="noopener">view the full posting on Indeed ↗</a>.</p>
+        </div>
+        <div class="form-card">
+          <form name="application-supervisor" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="ajax-form">
+            <input type="hidden" name="form-name" value="application-supervisor">
+            <p class="hp-field">
+              <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+            </p>
+
+            <fieldset>
+              <legend>Your Information</legend>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="sup-full-name">Full Name *</label>
+                  <input type="text" id="sup-full-name" name="Full Name" required>
+                </div>
+                <div class="form-group">
+                  <label for="sup-dob">Date of Birth *</label>
+                  <input type="date" id="sup-dob" name="Date of Birth" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="sup-phone">Phone *</label>
+                  <input type="tel" id="sup-phone" name="Phone" required>
+                </div>
+                <div class="form-group">
+                  <label for="sup-email">Email *</label>
+                  <input type="email" id="sup-email" name="Email" required>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Address</legend>
+              <div class="form-group">
+                <label for="sup-street">Street Address *</label>
+                <input type="text" id="sup-street" name="Street Address" required>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="sup-city">City *</label>
+                  <input type="text" id="sup-city" name="City" required>
+                </div>
+                <div class="form-group">
+                  <label for="sup-state">State *</label>
+                  <input type="text" id="sup-state" name="State" value="MN" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="sup-zip">ZIP Code *</label>
+                <input type="text" id="sup-zip" name="ZIP Code" required>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Eligibility &amp; Availability</legend>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="sup-authorized">Legally authorized to work in the U.S.? *</label>
+                  <select id="sup-authorized" name="Authorized to Work in US" required>
+                    <option value="">Select one</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="sup-start-date">Desired start date</label>
+                  <input type="date" id="sup-start-date" name="Desired Start Date">
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Clinical Supervisor Qualifications</legend>
+              <p class="hint" style="margin-top:-6px; margin-bottom:16px;">ARMHS clinical supervisors are generally expected to qualify as a Minnesota Mental Health Professional (MHP) — a graduate-level clinical credential separate from the practitioner-level qualifications above.</p>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="sup-degree">Highest degree completed *</label>
+                  <select id="sup-degree" name="Highest Degree" required>
+                    <option value="">Select one</option>
+                    <option value="masters">Master's degree</option>
+                    <option value="doctoral">Doctoral degree</option>
+                    <option value="other-graduate">Other graduate degree</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="sup-field-of-study">Degree / field of study</label>
+                  <input type="text" id="sup-field-of-study" name="Field of Study" placeholder="e.g. MSW">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="sup-license">Professional license or credential held *</label>
+                  <select id="sup-license" name="License or Credential" required>
+                    <option value="">Select one</option>
+                    <option value="licsw">LICSW</option>
+                    <option value="lpcc">LPCC</option>
+                    <option value="lp">LP — Licensed Psychologist</option>
+                    <option value="lmft">LMFT</option>
+                    <option value="ladc">LADC</option>
+                    <option value="psychiatrist">Psychiatrist (MD/DO)</option>
+                    <option value="cmhrp">Certified Mental Health Rehabilitation Professional</option>
+                    <option value="rn-mh">RN with mental health certification</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="sup-license-number">License number &amp; issuing state</label>
+                  <input type="text" id="sup-license-number" name="License Number and State" placeholder="e.g. LICSW 12345, MN">
+                </div>
+                <div class="form-group">
+                  <label for="sup-supervised-hours">Post-master's supervised clinical experience (hours)</label>
+                  <input type="number" id="sup-supervised-hours" name="Post-Masters Supervised Hours" min="0" placeholder="e.g. 4000">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="sup-supervision-years">Years of experience providing clinical supervision</label>
+                <input type="number" id="sup-supervision-years" name="Years of Supervision Experience" min="0" step="0.5" placeholder="e.g. 3">
+              </div>
+              <div class="form-group">
+                <label for="sup-trainlink">TrainLink Unique ID *</label>
+                <input type="text" id="sup-trainlink" name="TrainLink Unique ID" required>
+                <p class="hint">Don't know your Unique ID? <a href="https://pathlore.dhs.mn.gov/user_search/EmailSearch.aspx" target="_blank" rel="noopener">Look it up by email on the Minnesota DHS TrainLink site ↗</a></p>
+              </div>
+              <div class="form-group">
+                <label for="sup-notes">Notes — tell us about your education, licensure, and supervisory experience *</label>
+                <textarea id="sup-notes" name="Qualification Notes" required placeholder="Describe your degree, license/credential, post-master's supervised experience, and any clinical supervision experience you have."></textarea>
+              </div>
+            </fieldset>
+
+            <div class="form-group checkbox-row">
+              <input type="checkbox" id="sup-consent" name="Consent" value="Yes" required>
+              <label for="sup-consent">I consent to being contacted by Community Development Center about this application, and confirm the information above is accurate. *</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-large">Submit Application</button>
+
+            <div class="form-success">Thank you — we've received your application and will follow up soon.</div>
+            <div class="form-error">Something went wrong submitting the form. Please try again, or call us directly at 612-713-9281 ext. 101.</div>
+          </form>
+        </div>
+      </div>
+
     </div>
   </section>
 
@@ -126,8 +551,8 @@
   <section>
     <div class="container">
       <div class="cta-banner reveal">
-        <h2>Interested in joining the team?</h2>
-        <p>Send your resume to <a href="mailto:admin@communitydevelopment.center" style="color:#F2FBF5; text-decoration:underline;">admin@communitydevelopment.center</a> or call us to ask about current openings.</p>
+        <h2>Don't see the right fit?</h2>
+        <p>Send your resume to <a href="mailto:admin@communitydevelopment.center" style="color:#F2FBF5; text-decoration:underline;">admin@communitydevelopment.center</a> or call us — we're glad to hear from good people even between postings.</p>
         <div class="hero-actions" style="justify-content:center;">
           <a href="mailto:admin@communitydevelopment.center" class="btn" style="background:#F2FBF5;color:var(--accent-dark);">Email Your Resume</a>
           <a href="tel:6127139281" class="btn btn-outline">Call 612-713-9281</a>

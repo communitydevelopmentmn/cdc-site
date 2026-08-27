@@ -76,18 +76,19 @@
       });
     }
 
-    /* ---------- Netlify AJAX form submit ---------- */
-    var form = document.getElementById("assessment-form");
-    var successBox = document.getElementById("form-success");
-    var errorBox = document.getElementById("form-error");
+    /* ---------- Netlify AJAX form submit (works for any number of forms) ---------- */
+    var ajaxForms = document.querySelectorAll(".ajax-form");
+    ajaxForms.forEach(function (form) {
+      var successBox = form.querySelector(".form-success");
+      var errorBox = form.querySelector(".form-error");
+      var submitBtn = form.querySelector("button[type='submit']");
+      var originalBtnText = submitBtn ? submitBtn.textContent : "";
 
-    if (form) {
       form.addEventListener("submit", function (e) {
         e.preventDefault();
         if (successBox) successBox.style.display = "none";
         if (errorBox) errorBox.style.display = "none";
 
-        var submitBtn = form.querySelector("button[type='submit']");
         if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Sending..."; }
 
         fetch("/", {
@@ -110,9 +111,39 @@
             if (errorBox) errorBox.style.display = "block";
           })
           .finally(function () {
-            if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Submit Referral Request"; }
+            if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = originalBtnText; }
           });
       });
+    });
+
+    /* ---------- Job application panels (Careers page) ---------- */
+    var applyTriggers = document.querySelectorAll(".apply-trigger");
+    var applyPanels = document.querySelectorAll(".application-panel");
+    var openingsSection = document.getElementById("current-openings");
+
+    function hideAllPanels() {
+      applyPanels.forEach(function (panel) { panel.classList.remove("visible"); });
     }
+
+    applyTriggers.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var targetId = btn.getAttribute("data-target");
+        var targetPanel = document.getElementById(targetId);
+        if (!targetPanel) return;
+        hideAllPanels();
+        targetPanel.classList.add("visible");
+        targetPanel.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
+      });
+    });
+
+    document.querySelectorAll(".apply-back").forEach(function (link) {
+      link.addEventListener("click", function (e) {
+        e.preventDefault();
+        hideAllPanels();
+        if (openingsSection) {
+          openingsSection.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
+        }
+      });
+    });
   });
 })();
