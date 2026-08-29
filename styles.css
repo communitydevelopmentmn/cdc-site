@@ -458,6 +458,31 @@ fieldset legend {
 
 .conditional-field { display: none; margin-top: 14px; }
 .conditional-field.visible { display: block; }
+.conditional-field.form-row.visible { display: grid; }
+
+.quote-block {
+  max-width: 720px;
+  margin: 40px auto 0;
+  padding: 28px 32px;
+  border-left: 4px solid var(--accent);
+  background: var(--card);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+}
+.quote-block p {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--text);
+  margin: 0 0 12px;
+}
+.quote-block .quote-attribution {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
 
 /* ---------- Job application panels (Careers page) ---------- */
 .application-panel { display: none; scroll-margin-top: 24px; }

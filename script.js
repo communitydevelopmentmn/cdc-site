@@ -116,6 +116,28 @@
       });
     });
 
+    /* ---------- Qualification-route conditional fields (job applications) ---------- */
+    document.querySelectorAll("[data-route-trigger]").forEach(function (trigger) {
+      var form = trigger.closest("form");
+      if (!form) return;
+      var conditionals = form.querySelectorAll(".conditional-field[data-show-for]");
+
+      function updateRouteFields() {
+        var val = trigger.value;
+        conditionals.forEach(function (el) {
+          var showFor = (el.getAttribute("data-show-for") || "").split(",").map(function (s) { return s.trim(); });
+          if (showFor.indexOf(val) !== -1) {
+            el.classList.add("visible");
+          } else {
+            el.classList.remove("visible");
+          }
+        });
+      }
+
+      trigger.addEventListener("change", updateRouteFields);
+      updateRouteFields();
+    });
+
     /* ---------- Job application panels (Careers page) ---------- */
     var applyTriggers = document.querySelectorAll(".apply-trigger");
     var applyPanels = document.querySelectorAll(".application-panel");

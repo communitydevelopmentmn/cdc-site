@@ -15,8 +15,10 @@ The header (logo + name/location on the far left, page nav centered, phone + "Re
 - `housing.html` — Housing Support (public housing, move-in assistance, CADI/Elderly waiver navigation, eviction prevention)
 - `about.html` — About Us
 - `careers.html` — Careers
-- `contact.html` — Contact + referral intake form
+- `contact.html` — Contact + referral intake form (no longer linked from the nav menus — see note below — but still reachable via every "Request a Referral" button, which points at `contact.html#referral-form`)
 - `styles.css`, `script.js` — shared styles and behavior (mobile nav, scroll reveal, back-to-top, form handling)
+
+**Note:** "Contact" was removed from the header and footer navigation on every page, since "Request a Referral" already leads to that same page (and to the referral form specifically). `contact.html` itself is unchanged — the office address, hours, phone/email, and Google Map are all still there — it's just no longer listed as its own menu item. If you ever want a way back into that page other than the Referral button, add `<a href="contact.html">Contact</a>` back into the `.main-nav` and `.mobile-menu` blocks (and the footer's "Site" list) on each page.
 
 ## Deploying — GitHub + Netlify
 
@@ -48,10 +50,18 @@ Every page repeats the same header/footer markup (no templating engine), so a si
 
 Search any page for the `placeholder-flag` label — the following spots are placeholders you should replace with real content before launch:
 - Home: hero image is a custom SVG illustration (not a real photo — swap in an actual team/office photo whenever you have one; see "Home page hero image" below)
-- About Us: organization history, all three staff bios
-- Careers: "Why Work Here" benefits (the three job postings and their application forms are real — see "Job application forms" below)
 
-Everything else (ARMHS description, housing services, contact info) reflects what you provided directly.
+Everything else (ARMHS description, housing services, contact info, About Us's founding story and team bios, Careers' culture section) reflects what you provided directly.
+
+## About Us — founding story and team
+
+The "Our Story" section on `about.html` tells a deliberately shortened version of how CDC started: it names Bishar Yusuf as founder, mentions the loss of his brother Mustafa as the reason he started the organization, and covers the real timeline (founded December 2023, volunteering first, 100+ clients served since 2024) — but leaves out the more sensitive personal details you shared about the circumstances of that loss, since you asked for the softer version. Let me know if you ever want to adjust how much is shared.
+
+The "Our Team" section has real bios for Bishar Yusuf (Founder & Program Manager) and Brenna Macdonald (Clinical Supervisor, written from the background/experience you provided), plus a third card that links out to the Careers page instead of a placeholder staff bio, since there isn't a third named staff member yet — swap that in for a real bio whenever you hire.
+
+## Careers — culture section
+
+The "Why Work Here" section on `careers.html` now covers CDC's culture (compassion, integrity, honesty) with a short pull-quote from Bishar. The three job postings and their application forms were already real — see "Job application forms" below.
 
 ## Logo
 
@@ -65,14 +75,16 @@ The hero image on the homepage is a custom illustration built directly in the pa
 
 ## Job application forms
 
-`careers.html` has three job cards (Front Desk Receptionist, Mental Health Practitioner, Clinical Supervisor - ARMHS), matching the postings you linked from your Indeed employer dashboard. Clicking a job's title reveals that role's own application form further down the page (all three forms exist on the page at once; JavaScript in `script.js` just shows/hides them, and only one is ever open at a time) and submits to its own Netlify Form — see "Turning on the forms" above for the setup steps those need.
+`careers.html` has three job cards (Front Desk Receptionist, Mental Health Practitioner, Clinical Supervisor - ARMHS). Clicking a job's title reveals that role's own application form further down the page (all three forms exist on the page at once; JavaScript in `script.js` just shows/hides them, and only one is ever open at a time) and submits to its own Netlify Form — see "Turning on the forms" above for the setup steps those need. There are no outbound links to Indeed anywhere on this page; your own form is the only way to apply.
 
 Every form starts with the same basic-information fields (name, date of birth, address, phone, email) plus a work-authorization question. The Mental Health Practitioner and Clinical Supervisor forms then add a qualifications section:
 
-- **Mental Health Practitioner** asks about education, and which of four qualification routes best describes the applicant's experience (4,000-hour route, 2,000-hour route, coursework route, or graduate-degree route), their **TrainLink Unique ID**, plus an open notes field for them to describe their background.
-- **Clinical Supervisor** asks about graduate degree, professional license/credential (LICSW, LPCC, LP, etc.), post-master's supervised hours, supervision experience, and their **TrainLink Unique ID**, plus the same kind of open notes field.
+- **Mental Health Practitioner** asks about education, and which of four qualification routes best describes the applicant's experience (4,000-hour route, 2,000-hour route, coursework route, or graduate-degree route), their **TrainLink Unique ID**, plus an open notes field for them to describe their background. Picking a route now dynamically reveals only the follow-up questions that route actually needs — hours + supervision status for the 4,000/2,000-hour routes, plus a supervising-professional field for the 2,000-hour route specifically (it requires weekly supervision); semester/quarter hours + institution for the coursework route; a short note for the graduate-degree route explaining the degree itself satisfies it; and a prompt to just describe their background in the notes field if they're not sure which route fits.
+- **Clinical Supervisor** asks about graduate degree, professional license/credential (LICSW, LPCC, LP, etc.), post-master's supervised hours, supervision experience, and their **TrainLink Unique ID**, plus the same kind of open notes field. Selecting "Other" for credential reveals a field to specify it; selecting "RN with mental health certification" reveals a field for the certification name.
 
 Both of those forms link out to the Minnesota DHS TrainLink lookup tool (`https://pathlore.dhs.mn.gov/user_search/EmailSearch.aspx`) right under the Unique ID field, so an applicant who doesn't know their ID can look it up by email without leaving the page. There's also a heads-up about this at the top of the Careers page itself, above the job listings, so applicants know to have it ready before they start.
+
+The route/credential-specific fields use the same show/hide pattern as the rest of the site (`.conditional-field` + `data-show-for="..."` in the HTML, driven by a small handler in `script.js` keyed off `data-route-trigger` on the `<select>`). If you ever add a new route or credential option, add its matching `.conditional-field` block with a `data-show-for` value that matches the `<option>`'s `value` attribute — no other JS changes needed.
 
 **Please double-check this against current Minnesota DHS guidance before relying on it.** I built these qualification routes and fields from the ARMHS practitioner/MHP explanation you pasted into our conversation — I wasn't able to independently verify it against a live DHS source myself. Treat what applicants fill in here as a first-pass screening aid, not a compliance determination; your actual hiring/credentialing review should still confirm each candidate's qualification against the current rule text.
 

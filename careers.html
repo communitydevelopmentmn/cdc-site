@@ -33,7 +33,6 @@
       <a href="housing.html">Housing</a>
       <a href="about.html">About Us</a>
       <a href="careers.html" class="active">Careers</a>
-      <a href="contact.html">Contact</a>
     </nav>
 
     <div class="header-actions">
@@ -54,7 +53,6 @@
     <a href="housing.html">Housing</a>
     <a href="about.html">About Us</a>
     <a href="careers.html" class="active">Careers</a>
-    <a href="contact.html">Contact</a>
     <div class="mobile-actions">
       <a href="tel:6127139281" class="btn btn-outline btn-block">612-713-9281</a>
       <a href="contact.html#referral-form" class="btn btn-primary btn-block">Request a Referral</a>
@@ -87,25 +85,16 @@
           <h3><button type="button" class="job-title-trigger apply-trigger" data-target="apply-front-desk">Front Desk Receptionist</button></h3>
           <p>Be the first friendly face clients and visitors meet at our Saint Paul office — greeting guests, answering phones, scheduling, and keeping the front office running smoothly.</p>
           <p class="hint">Click the job title to view details and apply.</p>
-          <div class="job-card-actions">
-            <a href="https://employers.indeed.com/jobs/view?employerJobId=aXJpOi8vYXBpcy5pbmRlZWQuY29tL0VtcGxveWVySm9iLzE4OGRmMzBhLWE4YjEtNGZlYS05MDBkLTgxNGI0ZGYzNDg5ZA%3D%3D" class="btn btn-outline" target="_blank" rel="noopener">View on Indeed ↗</a>
-          </div>
         </div>
         <div class="card reveal">
           <h3><button type="button" class="job-title-trigger apply-trigger" data-target="apply-mhp">Mental Health Practitioner</button></h3>
           <p>Provide one-on-one ARMHS rehabilitative support to adults working on independent living skills, community integration, and housing stability, twice-weekly per client.</p>
           <p class="hint">Click the job title to view details and apply.</p>
-          <div class="job-card-actions">
-            <a href="https://employers.indeed.com/jobs/view?employerJobId=aXJpOi8vYXBpcy5pbmRlZWQuY29tL0VtcGxveWVySm9iLzA5ZDQ3ZmI3LWJjYzItNDkxNy1iYmY2LTliYTNkMjg1M2I1Ng%3D%3D" class="btn btn-outline" target="_blank" rel="noopener">View on Indeed ↗</a>
-          </div>
         </div>
         <div class="card reveal">
           <h3><button type="button" class="job-title-trigger apply-trigger" data-target="apply-supervisor">Clinical Supervisor - ARMHS</button></h3>
           <p>Provide clinical supervision to our ARMHS practitioner team, oversee treatment plans, and help ensure every client's care meets Minnesota ARMHS standards.</p>
           <p class="hint">Click the job title to view details and apply.</p>
-          <div class="job-card-actions">
-            <a href="https://employers.indeed.com/jobs/view?employerJobId=aXJpOi8vYXBpcy5pbmRlZWQuY29tL0VtcGxveWVySm9iL2RmMThkOTRjLWZlMmMtNGJlZi1iMDRjLTlmYWI5YmM3OTcxMw%3D%3D" class="btn btn-outline" target="_blank" rel="noopener">View on Indeed ↗</a>
-          </div>
         </div>
       </div>
     </div>
@@ -120,7 +109,7 @@
         <div class="section-head">
           <span class="eyebrow">Apply</span>
           <h2>Front Desk Receptionist</h2>
-          <p>Fields marked <span style="color:var(--accent);">*</span> are required. You can also <a href="https://employers.indeed.com/jobs/view?employerJobId=aXJpOi8vYXBpcy5pbmRlZWQuY29tL0VtcGxveWVySm9iLzE4OGRmMzBhLWE4YjEtNGZlYS05MDBkLTgxNGI0ZGYzNDg5ZA%3D%3D" target="_blank" rel="noopener">view the full posting on Indeed ↗</a>.</p>
+          <p>Fields marked <span style="color:var(--accent);">*</span> are required.</p>
         </div>
         <div class="form-card">
           <form name="application-front-desk" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="ajax-form">
@@ -224,7 +213,7 @@
         <div class="section-head">
           <span class="eyebrow">Apply</span>
           <h2>Mental Health Practitioner</h2>
-          <p>Fields marked <span style="color:var(--accent);">*</span> are required. You can also <a href="https://employers.indeed.com/jobs/view?employerJobId=aXJpOi8vYXBpcy5pbmRlZWQuY29tL0VtcGxveWVySm9iLzA5ZDQ3ZmI3LWJjYzItNDkxNy1iYmY2LTliYTNkMjg1M2I1Ng%3D%3D" target="_blank" rel="noopener">view the full posting on Indeed ↗</a>.</p>
+          <p>Fields marked <span style="color:var(--accent);">*</span> are required.</p>
         </div>
         <div class="form-card">
           <form name="application-mhp" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="ajax-form">
@@ -319,7 +308,7 @@
               </div>
               <div class="form-group">
                 <label for="mhp-route">Which best describes your qualifying experience? *</label>
-                <select id="mhp-route" name="Qualification Route" required>
+                <select id="mhp-route" name="Qualification Route" required data-route-trigger>
                   <option value="">Select one</option>
                   <option value="4000-hour">4,000+ hours providing services to people with mental illness or substance use disorders</option>
                   <option value="2000-hour">2,000–3,999 hours of qualifying experience (working toward 4,000 under weekly supervision)</option>
@@ -328,21 +317,43 @@
                   <option value="not-sure">Not sure / other</option>
                 </select>
               </div>
-              <div class="form-row">
+
+              <div class="form-row conditional-field" data-show-for="4000-hour,2000-hour">
                 <div class="form-group">
                   <label for="mhp-hours">Total hours of qualifying experience</label>
                   <input type="number" id="mhp-hours" name="Qualifying Hours" min="0" placeholder="e.g. 4200">
                 </div>
                 <div class="form-group">
-                  <label for="mhp-supervised">Was/is this experience supervised?</label>
+                  <label for="mhp-supervised">Is/was this experience supervised?</label>
                   <select id="mhp-supervised" name="Experience Supervised">
                     <option value="">Select one</option>
                     <option value="yes">Yes</option>
                     <option value="no">No</option>
-                    <option value="not-applicable">Not applicable</option>
                   </select>
                 </div>
               </div>
+
+              <div class="form-group conditional-field" data-show-for="2000-hour">
+                <label for="mhp-supervisor-name">Name &amp; credential of the mental health professional supervising your experience</label>
+                <input type="text" id="mhp-supervisor-name" name="Supervising Mental Health Professional" placeholder="e.g. Jane Smith, LICSW">
+                <p class="hint">This route requires weekly supervision by a qualified mental health professional while you work toward 4,000 hours.</p>
+              </div>
+
+              <div class="form-row conditional-field" data-show-for="coursework">
+                <div class="form-group">
+                  <label for="mhp-coursework-hours">Semester or quarter hours completed</label>
+                  <input type="number" id="mhp-coursework-hours" name="Coursework Hours" min="0" step="0.5" placeholder="e.g. 30">
+                </div>
+                <div class="form-group">
+                  <label for="mhp-institution">Institution / program</label>
+                  <input type="text" id="mhp-institution" name="Coursework Institution" placeholder="e.g. Metro State University">
+                </div>
+              </div>
+
+              <p class="hint conditional-field" data-show-for="graduate-degree">Your graduate degree above generally satisfies this qualification route on its own — no additional hours are required, though we may still ask for transcripts or verification later.</p>
+
+              <p class="hint conditional-field" data-show-for="not-sure">Not sure which route fits? Describe your education and experience in the notes field below and we'll help you figure out where you land.</p>
+
               <div class="form-group">
                 <label for="mhp-trainlink">TrainLink Unique ID *</label>
                 <input type="text" id="mhp-trainlink" name="TrainLink Unique ID" required>
@@ -373,7 +384,7 @@
         <div class="section-head">
           <span class="eyebrow">Apply</span>
           <h2>Clinical Supervisor - ARMHS</h2>
-          <p>Fields marked <span style="color:var(--accent);">*</span> are required. You can also <a href="https://employers.indeed.com/jobs/view?employerJobId=aXJpOi8vYXBpcy5pbmRlZWQuY29tL0VtcGxveWVySm9iL2RmMThkOTRjLWZlMmMtNGJlZi1iMDRjLTlmYWI5YmM3OTcxMw%3D%3D" target="_blank" rel="noopener">view the full posting on Indeed ↗</a>.</p>
+          <p>Fields marked <span style="color:var(--accent);">*</span> are required.</p>
         </div>
         <div class="form-card">
           <form name="application-supervisor" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="ajax-form">
@@ -467,7 +478,7 @@
               <div class="form-row">
                 <div class="form-group">
                   <label for="sup-license">Professional license or credential held *</label>
-                  <select id="sup-license" name="License or Credential" required>
+                  <select id="sup-license" name="License or Credential" required data-route-trigger>
                     <option value="">Select one</option>
                     <option value="licsw">LICSW</option>
                     <option value="lpcc">LPCC</option>
@@ -481,6 +492,19 @@
                   </select>
                 </div>
               </div>
+
+              <div class="form-group conditional-field" data-show-for="other">
+                <label for="sup-license-other">Please specify your credential</label>
+                <input type="text" id="sup-license-other" name="License Other Specify" placeholder="e.g. LCSW (out of state), pending licensure, etc.">
+              </div>
+
+              <div class="form-row conditional-field" data-show-for="rn-mh">
+                <div class="form-group">
+                  <label for="sup-rn-cert">RN mental health certification name</label>
+                  <input type="text" id="sup-rn-cert" name="RN Certification Name" placeholder="e.g. PMH-BC">
+                </div>
+              </div>
+
               <div class="form-row">
                 <div class="form-group">
                   <label for="sup-license-number">License number &amp; issuing state</label>
@@ -526,24 +550,26 @@
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">Why Work Here</span>
-        <h2>[Placeholder — culture &amp; benefits]</h2>
+        <h2>Our culture</h2>
+        <p>Everything we do rests on three things: compassion, integrity, and honesty. We look for teammates who carry those into every interaction — with a client, a colleague, or a partner agency.</p>
       </div>
       <div class="grid grid-3">
         <div class="card reveal">
-          <span class="placeholder-flag">Placeholder</span>
-          <h3>Benefit or Value</h3>
-          <p>Describe a real benefit — health insurance, mileage reimbursement, flexible scheduling, supervision toward licensure, etc.</p>
+          <h3>Compassion</h3>
+          <p>We meet people where they are, without judgment — recognizing that everyone we serve is carrying something we may not fully see.</p>
         </div>
         <div class="card reveal">
-          <span class="placeholder-flag">Placeholder</span>
-          <h3>Benefit or Value</h3>
-          <p>Describe a real benefit or piece of your team culture here.</p>
+          <h3>Integrity</h3>
+          <p>We do what we say we'll do, even when no one is checking. Clients, partners, and coworkers should be able to count on us.</p>
         </div>
         <div class="card reveal">
-          <span class="placeholder-flag">Placeholder</span>
-          <h3>Benefit or Value</h3>
-          <p>Describe a real benefit or piece of your team culture here.</p>
+          <h3>Honesty</h3>
+          <p>We tell clients and each other the truth, even when it's hard, because real trust can't be built any other way.</p>
         </div>
+      </div>
+      <div class="quote-block reveal">
+        <p>"I started this organization because I believe everyone deserves someone who shows up for them consistently, tells them the truth, and genuinely wants to see them do well. That's the kind of teammate we're looking for."</p>
+        <span class="quote-attribution">— Bishar Yusuf, Founder &amp; Program Manager</span>
       </div>
     </div>
   </section>
@@ -584,7 +610,6 @@
           <li><a href="housing.html">Housing</a></li>
           <li><a href="about.html">About Us</a></li>
           <li><a href="careers.html">Careers</a></li>
-          <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
       <div>
