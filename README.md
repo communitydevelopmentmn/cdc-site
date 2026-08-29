@@ -39,6 +39,16 @@ There are four Netlify Forms on the site now: the referral form on `contact.html
 
 Then, for **each** of the four forms, go to **Project configuration → Notifications → Form submission notifications → Add notification → Email notification**, choose "New form submission," pick that specific form from the dropdown, and enter the inbox that should receive it (e.g. `admin@communitydevelopment.center` for all of them, or a different inbox per role if you'd rather route applications separately) — this is free. Test each one by submitting the live form once and confirming both the on-page "thank you" message and the actual email arrive.
 
+The notification email itself won't contain the resume as a file — Netlify links to it instead. Open the submission in **Forms → [form name] → the individual submission** in your Netlify dashboard to download the attached resume.
+
+## Resume upload
+
+All three job application forms (`careers.html`) now have an optional "Attach your resume" file field. A few things worth knowing:
+- **It's optional, not required** — some applicants (especially for Front Desk) may not have one ready, and the form already collects plenty of background info on its own.
+- **Netlify's limits:** 8MB max for the entire form submission (not just the file) and a 30-second upload timeout — both generous for a resume, which is almost always well under 1MB.
+- Accepted file types are PDF and Word (`.pdf`, `.doc`, `.docx`) via the file picker's filter, though that's just a UI hint — Netlify doesn't reject other file types on its end.
+- This required a change under the hood: the shared AJAX submit handler in `script.js` used to URL-encode form data before sending it, which silently drops file contents (a known limitation of that approach). It now sends the raw `FormData` object instead, which is required for file uploads to actually transmit and works fine for the other, file-free forms too.
+
 ## Editing content later
 
 Every page repeats the same header/footer markup (no templating engine), so a sitewide change — like a new nav item or an updated phone number — needs to be applied to all six HTML files. Address/phone/email currently live in:

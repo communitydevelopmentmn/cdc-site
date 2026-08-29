@@ -91,10 +91,12 @@
 
         if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Sending..."; }
 
+        /* Sent as multipart/form-data (no Content-Type header — the browser sets the
+           correct boundary itself) so file inputs, like a resume upload, actually
+           transmit their bytes. A plain URL-encoded body would silently drop files. */
         fetch("/", {
           method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: new URLSearchParams(new FormData(form)).toString()
+          body: new FormData(form)
         })
           .then(function (response) {
             if (response.ok) {

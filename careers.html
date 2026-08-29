@@ -112,7 +112,7 @@
           <p>Fields marked <span style="color:var(--accent);">*</span> are required.</p>
         </div>
         <div class="form-card">
-          <form name="application-front-desk" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="ajax-form">
+          <form name="application-front-desk" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" class="ajax-form">
             <input type="hidden" name="form-name" value="application-front-desk">
             <p class="hp-field">
               <label>Don't fill this out if you're human: <input name="bot-field" /></label>
@@ -194,6 +194,15 @@
               </div>
             </fieldset>
 
+            <fieldset>
+              <legend>Resume</legend>
+              <div class="form-group">
+                <label for="fd-resume">Attach your resume (optional)</label>
+                <input type="file" id="fd-resume" name="Resume" accept=".pdf,.doc,.docx">
+                <p class="hint">PDF or Word document, up to 8MB.</p>
+              </div>
+            </fieldset>
+
             <div class="form-group checkbox-row">
               <input type="checkbox" id="fd-consent" name="Consent" value="Yes" required>
               <label for="fd-consent">I consent to being contacted by Community Development Center about this application, and confirm the information above is accurate. *</label>
@@ -216,7 +225,7 @@
           <p>Fields marked <span style="color:var(--accent);">*</span> are required.</p>
         </div>
         <div class="form-card">
-          <form name="application-mhp" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="ajax-form">
+          <form name="application-mhp" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" class="ajax-form">
             <input type="hidden" name="form-name" value="application-mhp">
             <p class="hp-field">
               <label>Don't fill this out if you're human: <input name="bot-field" /></label>
@@ -365,6 +374,15 @@
               </div>
             </fieldset>
 
+            <fieldset>
+              <legend>Resume</legend>
+              <div class="form-group">
+                <label for="mhp-resume">Attach your resume (optional)</label>
+                <input type="file" id="mhp-resume" name="Resume" accept=".pdf,.doc,.docx">
+                <p class="hint">PDF or Word document, up to 8MB.</p>
+              </div>
+            </fieldset>
+
             <div class="form-group checkbox-row">
               <input type="checkbox" id="mhp-consent" name="Consent" value="Yes" required>
               <label for="mhp-consent">I consent to being contacted by Community Development Center about this application, and confirm the information above is accurate. *</label>
@@ -387,7 +405,7 @@
           <p>Fields marked <span style="color:var(--accent);">*</span> are required.</p>
         </div>
         <div class="form-card">
-          <form name="application-supervisor" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="ajax-form">
+          <form name="application-supervisor" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" class="ajax-form">
             <input type="hidden" name="form-name" value="application-supervisor">
             <p class="hp-field">
               <label>Don't fill this out if you're human: <input name="bot-field" /></label>
@@ -527,6 +545,15 @@
               <div class="form-group">
                 <label for="sup-notes">Notes — tell us about your education, licensure, and supervisory experience *</label>
                 <textarea id="sup-notes" name="Qualification Notes" required placeholder="Describe your degree, license/credential, post-master's supervised experience, and any clinical supervision experience you have."></textarea>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Resume</legend>
+              <div class="form-group">
+                <label for="sup-resume">Attach your resume (optional)</label>
+                <input type="file" id="sup-resume" name="Resume" accept=".pdf,.doc,.docx">
+                <p class="hint">PDF or Word document, up to 8MB.</p>
               </div>
             </fieldset>
 
