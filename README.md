@@ -6,7 +6,7 @@ The site is a single white theme with green accents (`styles.css`'s `:root` bloc
 
 ## Header layout at different screen widths
 
-The header (logo + name/location on the far left, page nav centered, phone + "Request a Referral" on the far right — matching watershedbehavioralhealth.com) now stays in that full inline layout down to about 1280px wide, so it shows correctly on common laptop screens (1280, 1366, 1440, and up). Below ~1280px it collapses into the hamburger menu instead of overlapping. If you ever add a 7th nav item or a longer phone/button label, re-check this breakpoint (`@media (max-width: 1279px)` near the bottom of the header rules in `styles.css`) since it's sized to the current content.
+The header (logo + name/location on the far left, page nav centered, phone + "Make a Referral" on the far right — matching watershedbehavioralhealth.com) now stays in that full inline layout down to about 1280px wide, so it shows correctly on common laptop screens (1280, 1366, 1440, and up). Below ~1280px it collapses into the hamburger menu instead of overlapping. If you ever add a 7th nav item or a longer phone/button label, re-check this breakpoint (`@media (max-width: 1279px)` near the bottom of the header rules in `styles.css`) since it's sized to the current content.
 
 ## Pages
 
@@ -15,10 +15,10 @@ The header (logo + name/location on the far left, page nav centered, phone + "Re
 - `housing.html` — Housing Support (public housing, move-in assistance, CADI/Elderly waiver navigation, eviction prevention)
 - `about.html` — About Us
 - `careers.html` — Careers
-- `contact.html` — Contact + referral intake form (no longer linked from the nav menus — see note below — but still reachable via every "Request a Referral" button, which points at `contact.html#referral-form`)
+- `contact.html` — Contact + referral intake form (no longer linked from the nav menus — see note below — but still reachable via every "Make a Referral" button, which points at `contact.html#referral-form`)
 - `styles.css`, `script.js` — shared styles and behavior (mobile nav, scroll reveal, back-to-top, form handling)
 
-**Note:** "Contact" was removed from the header and footer navigation on every page, since "Request a Referral" already leads to that same page (and to the referral form specifically). `contact.html` itself is unchanged — the office address, hours, phone/email, and Google Map are all still there — it's just no longer listed as its own menu item. If you ever want a way back into that page other than the Referral button, add `<a href="contact.html">Contact</a>` back into the `.main-nav` and `.mobile-menu` blocks (and the footer's "Site" list) on each page.
+**Note:** "Contact" was removed from the header and footer navigation on every page, since "Make a Referral" already leads to that same page (and to the referral form specifically). `contact.html` itself is unchanged — the office address, hours, phone/email, and Google Map are all still there — it's just no longer listed as its own menu item. If you ever want a way back into that page other than the Referral button, add `<a href="contact.html">Contact</a>` back into the `.main-nav` and `.mobile-menu` blocks (and the footer's "Site" list) on each page.
 
 ## Deploying — GitHub + Netlify
 
@@ -67,7 +67,7 @@ The "Why Work Here" section on `careers.html` now covers CDC's culture (compassi
 
 `logo-icon.svg` (used in the header/footer brand mark) and `logo-icon.png` (used as the browser favicon) are the icon-only mark from your logo, with the "COMMUNITY DEVELOPMENT CENTER" wordmark removed — the company name still appears as text next to it, styled to match the site. The SVG was traced from the logo image you sent so it stays crisp at any size (header badge, favicon, or larger); if you have a true vector original (AI/EPS/SVG) from your designer, send it over and I can swap in the exact file.
 
-The header is arranged with the logo, company name, and location pinned to the far left, and the phone number and "Request a Referral" button pinned to the far right, with the page nav centered between them.
+The header is arranged with the logo, company name, and location pinned to the far left, and the phone number and "Make a Referral" button pinned to the far right, with the page nav centered between them.
 
 ## Home page hero image
 
