@@ -98,6 +98,42 @@ The route/credential-specific fields use the same show/hide pattern as the rest 
 
 **Please double-check this against current Minnesota DHS guidance before relying on it.** I built these qualification routes and fields from the ARMHS practitioner/MHP explanation you pasted into our conversation — I wasn't able to independently verify it against a live DHS source myself. Treat what applicants fill in here as a first-pass screening aid, not a compliance determination; your actual hiring/credentialing review should still confirm each candidate's qualification against the current rule text.
 
+## Paid ARMHS training portal
+
+`trainings.html` sells online ARMHS staff training at **$30 per person per year** (Stripe subscription). Community Development Center employees get it free with a single-use **employee access code**.
+
+**Pages**
+- `trainings.html`: public catalog (two categories), pricing, create account and log in
+- `training-portal.html`: a learner's dashboard: access status, hours toward 30 in the last 24 months, annual trainings due, start or continue modules, certificates
+- `training-module.html?id=...`: the lesson, practice activities, and the graded competency check
+- `training-certificate.html?c=...`: printable certificate (`?c=all` prints the learner's full training record)
+- `training-admin.html`: create and cancel employee access codes, see learners, reset passwords, download the training log (CSV). Not linked anywhere; bookmark it.
+
+**Categories** (defined in `netlify/content/index.mjs`)
+1. *Orientation & Annual Required Training*: vulnerable adult reporting, maltreatment of minors reporting, client rights/privacy/emergency procedures (the three annual ones), plus boundaries and readiness.
+2. *30-Hour Biennial Continuing Education*: ten modules (24 hours) that, with two years of the 3-hour annual refreshers (or1–or3), total 30 hours.
+
+**How it works.** Course text and quiz answer keys live in `netlify/content/modules/*.mjs`. They are served only through the `/api/training/*` Netlify Functions to signed-in learners with access, and `netlify.toml` blocks the raw files from being downloaded. Accounts, access codes and training records are stored in **Netlify Blobs** (built in, no database to set up). Quizzes are graded on the server, need 80% to pass, and reveal answers only after passing. Learners are credited the study time actually recorded on the lesson page (one-minute heartbeats while active), capped at the module's length. Each certificate records what 245I.05 subd. 2 requires: topic, trainee, trainer name and credentials, competency method, date and length.
+
+**Setup before going live** (Netlify: *Project configuration → Environment variables*)
+
+| Variable | What to put |
+| --- | --- |
+| `SESSION_SECRET` | Any long random string (40+ characters). Signs login cookies. |
+| `ADMIN_PASSWORD` | Password for `training-admin.html`. |
+| `TRAINER_NAME`, `TRAINER_CREDENTIALS` | The qualified person responsible for the training content, printed on every certificate (e.g. your clinical supervisor and their license). **Required for the certificates to meet 245I.05.** |
+| `STRIPE_SECRET_KEY` | Stripe → Developers → API keys → Secret key (start with the `sk_test_` key). |
+| `STRIPE_PRICE_ID` | Stripe → Product catalog → add product "ARMHS Staff Training", recurring price $30.00 yearly → copy the price ID (`price_...`). |
+| `STRIPE_WEBHOOK_SECRET` | Stripe → Developers → Webhooks → add endpoint `https://<your-domain>/api/training/stripe-webhook` with events `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted` → copy the signing secret (`whsec_...`). |
+
+In Stripe, also turn on the **Customer portal** (Settings → Billing → Customer portal) so subscribers can update their card or cancel. Test with card `4242 4242 4242 4242` while using test keys, then swap in the live keys and live price ID.
+
+**Giving employees free access:** open `training-admin.html`, enter the admin password, and create one code per employee (put their name in the note). They enter it when creating their account, or later on their dashboard. If someone leaves, click *Remove access*, or cancel their code.
+
+**Local testing:** copy `.env.example` to `.env`, fill it in, then run `npm install` and `npx netlify dev`.
+
+**Before selling, have a qualified professional review every module.** The content was drafted with AI from the statutes and DHS manual as of November 2026. Laws change: 256B.0623 billing limits change Jan 1, 2027, and ARMHS licensing under 245I.22/245I.24 begins Jan 1, 2028. These are training hours for 245I.05, **not board-approved CEUs**, and the site says so.
+
 ## Things intentionally left out
 
 - No mention of therapy or clinical treatment anywhere on the site, per your instruction — ARMHS is described as rehabilitative/educational, not clinical.

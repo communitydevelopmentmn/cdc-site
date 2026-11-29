@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Training Admin | Community Development Center</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="logo-icon.png">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="training.css">
+</head>
+<body data-page="admin">
+
+<div class="crisis-bar">
+  In crisis or need immediate help? Call or text <a href="tel:988">988</a> (Suicide &amp; Crisis Lifeline) or call <a href="tel:911">911</a>.
+</div>
+
+<header class="site-header">
+  <div class="header-row">
+    <a href="index.html" class="brand">
+      <img class="brand-mark-img" src="logo-icon.svg" alt="Community Development Center logo">
+      <span class="brand-text">
+        <span class="brand-name">Community Development Center</span>
+        <span class="brand-sub">Saint Paul, MN</span>
+      </span>
+    </a>
+
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="program.html">Program</a>
+      <a href="housing.html">Housing</a>
+      <a href="trainings.html" class="active">Training</a>
+      <a href="about.html">About Us</a>
+      <a href="careers.html">Careers</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="desktop-only">
+        <a href="tel:6127139281" class="btn btn-outline">612-713-9281</a>
+        <a href="contact.html#referral-form" class="btn btn-primary">Make a Referral</a>
+      </div>
+
+      <button class="hamburger" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="program.html">Program</a>
+    <a href="housing.html">Housing</a>
+    <a href="trainings.html" class="active">Training</a>
+    <a href="about.html">About Us</a>
+    <a href="careers.html">Careers</a>
+    <div class="mobile-actions">
+      <a href="tel:6127139281" class="btn btn-outline btn-block">612-713-9281</a>
+      <a href="contact.html#referral-form" class="btn btn-primary btn-block">Make a Referral</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section>
+    <div class="container">
+      <span class="eyebrow">Training administration</span>
+      <h1>Employee access codes and training records</h1>
+      <div id="admin-msg" class="notice"></div>
+
+      <form id="admin-login" class="form-card" style="max-width:420px;">
+        <div class="form-group"><label for="ad-pw">Admin password</label><input type="password" id="ad-pw" name="password" required autocomplete="current-password"></div>
+        <button type="submit" class="btn btn-primary">Unlock</button>
+      </form>
+
+      <div id="admin-panel" hidden>
+        <div class="two-col" style="margin:24px 0;">
+          <form id="codes-form" class="form-card">
+            <h3>Create employee access codes</h3>
+            <p>Each code works once and gives one employee free access until you remove it.</p>
+            <div class="form-row">
+              <div class="form-group"><label for="cd-count">How many</label><input type="number" id="cd-count" name="count" min="1" max="50" value="1"></div>
+              <div class="form-group"><label for="cd-note">Note (e.g. employee name)</label><input type="text" id="cd-note" name="note" maxlength="120"></div>
+            </div>
+            <button type="submit" class="btn btn-primary">Create code</button>
+          </form>
+          <div class="card" style="height:auto;">
+            <h3>Training log export</h3>
+            <p>Download every completed training as a spreadsheet, with the topic, trainee, trainer, competency method, date and length that Minn. Stat. 245I.05 subd. 2 requires.</p>
+            <button type="button" id="export-btn" class="btn btn-outline">Download training log (CSV)</button>
+          </div>
+        </div>
+
+        <h2>Access codes</h2>
+        <div style="overflow-x:auto;"><table class="data-table"><thead><tr><th>Code</th><th>Note</th><th>Status</th><th>Created</th><th></th></tr></thead><tbody id="codes-body"></tbody></table></div>
+
+        <h2 style="margin-top:40px;">Learners</h2>
+        <div style="overflow-x:auto;"><table class="data-table"><thead><tr><th>Learner</th><th>Organization</th><th>Access</th><th>Completed</th><th>Time (24 mo)</th><th></th></tr></thead><tbody id="learners-body"></tbody></table></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:14px;">
+          <img class="brand-mark-img" src="logo-icon.svg" alt="Community Development Center logo">
+          <span class="brand-text">
+            <span class="brand-name">Community Development Center</span>
+            <span class="brand-sub">Saint Paul, MN</span>
+          </span>
+        </div>
+        <p>Helping adults across the Twin Cities build independent living skills and stable housing through Adult Rehabilitative Mental Health Services (ARMHS) and housing support.</p>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="program.html">Program</a></li>
+          <li><a href="housing.html">Housing</a></li>
+          <li><a href="trainings.html">Training</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="careers.html">Careers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Training</h4>
+        <ul class="footer-links">
+          <li><a href="trainings.html#catalog">Course catalog</a></li>
+          <li><a href="training-portal.html">My trainings</a></li>
+          <li><a href="trainings.html#account">Create account</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="footer-links">
+          <li>2233 University Avenue W, STE 320<br>Saint Paul, MN 55114</li>
+          <li><a href="tel:6127139281">612-713-9281 ext. 101</a></li>
+          <li>Fax: 612-445-7985</li>
+          <li><a href="mailto:admin@communitydevelopment.center">admin@communitydevelopment.center</a></li>
+          <li>Mon–Fri, 9:00 AM – 5:00 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Community Development Center. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<button id="back-to-top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script src="script.js"></script>
+<script src="training.js"></script>
+</body>
+</html>
