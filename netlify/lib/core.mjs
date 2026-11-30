@@ -126,11 +126,11 @@ export async function currentUser(req) {
 
 // ---------- access rules ----------
 // Trainings are currently free: anyone who requests access with their email gets it
-// (user.freeAccess) until an admin revokes it. Employee codes and the Stripe
+// (user.freeAccess) once an admin approves the request, until an admin pauses it. Employee codes and the Stripe
 // subscription path are kept so paid access can be switched back on later.
 export function hasAccess(user) {
   if (!user) return false;
-  if (user.freeAccess && !user.freeAccess.revokedAt) return true;
+  if (user.freeAccess && user.freeAccess.approvedAt && !user.freeAccess.revokedAt) return true;
   if (user.employee && !user.employee.revokedAt) return true;
   const s = user.subscription;
   if (!s) return false;
@@ -140,7 +140,7 @@ export function hasAccess(user) {
 }
 
 export function accessType(user) {
-  if (user.freeAccess) return user.freeAccess.revokedAt ? "revoked" : "free";
+  if (user.freeAccess) return user.freeAccess.revokedAt ? "revoked" : user.freeAccess.approvedAt ? "free" : "pending";
   if (user.employee && !user.employee.revokedAt) return "employee";
   if (user.subscription) return `subscription (${user.subscription.status})`;
   return "none";

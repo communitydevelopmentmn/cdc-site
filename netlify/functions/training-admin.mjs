@@ -68,6 +68,7 @@ export default async (req) => {
         })),
       });
     }
+    case "approveAccess":
     case "revokeAccess":
     case "restoreAccess":
     case "revokeEmployee":
@@ -75,8 +76,11 @@ export default async (req) => {
       const u = await getUser(b.email);
       if (!u) return fail("Learner not found.", 404);
       const revoke = b.action.startsWith("revoke") ? new Date().toISOString() : null;
-      if (!u.freeAccess && !u.employee) u.freeAccess = { requestedAt: u.createdAt, revokedAt: null };
-      if (u.freeAccess) u.freeAccess.revokedAt = revoke;
+      if (!u.freeAccess && !u.employee) u.freeAccess = { requestedAt: u.createdAt, approvedAt: null, revokedAt: null };
+      if (u.freeAccess) {
+        u.freeAccess.revokedAt = revoke;
+        if (!revoke && !u.freeAccess.approvedAt) u.freeAccess.approvedAt = new Date().toISOString();
+      }
       if (u.employee) u.employee.revokedAt = revoke;
       await saveUser(u);
       return json({ ok: true });

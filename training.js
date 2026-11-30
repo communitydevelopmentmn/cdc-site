@@ -126,9 +126,14 @@
 
     function render(user, cat) {
       $("#learner-name").textContent = user.name;
-      if (param("welcome")) show(msg, "Your access request was approved. All trainings are free. Start with any module below.", false);
+      var pending = user.accessType === "pending";
+      if (param("welcome") && pending) show(msg, "Thank you! Your request was received. Community Development Center will review it and email you when your access is approved.", false);
+      else if (user.access && param("welcome")) show(msg, "Your access is approved. Start with any module below.", false);
 
-      $("#access-status").textContent = user.access ? "Free access" : "Access paused";
+      $("#access-status").textContent = user.access ? "Free access" : pending ? "Request pending approval" : "Access paused";
+      $("#no-access").textContent = pending
+        ? "Your access request is waiting for approval. We will email you when it is approved. Questions? Email admin@communitydevelopment.center."
+        : "Your access to the trainings is paused. Your completed trainings and certificates are still available above. To restore access, email admin@communitydevelopment.center.";
       $("#no-access").hidden = user.access;
       $("#training-lists").hidden = !user.access;
 
@@ -322,10 +327,13 @@
         window.__learners = d.learners;
         $("#learners-body").innerHTML = d.learners.sort(function (a, b) { return b.createdAt.localeCompare(a.createdAt); }).map(function (l) {
           var mins = l.completions.filter(function (c) { return within(c.completedAt, 730); }).reduce(function (s, c) { return s + c.creditedMinutes; }, 0);
-          var paused = !l.access;
+          var pending = l.type === "pending";
+          var paused = !l.access && !pending;
+          var status = pending ? "<strong>Pending</strong>" : paused ? "Paused" : "Active";
+          var action = pending ? ["approveAccess", "Approve", "btn-primary"] : paused ? ["restoreAccess", "Restore access", "btn-outline"] : ["revokeAccess", "Pause access", "btn-outline"];
           return "<tr><td>" + esc(l.name) + "<br><small>" + esc(l.email) + "</small></td><td>" + esc(l.organization) + (l.role ? "<br><small>" + esc(l.role) + "</small>" : "") +
-            "</td><td>" + esc(date(l.createdAt)) + "</td><td>" + (paused ? "Paused" : "Active") + "</td><td>" + l.completions.length + "</td><td>" + esc(hm(mins)) + "</td><td>" +
-            '<button class="btn btn-outline" data-access="' + (paused ? "restoreAccess" : "revokeAccess") + '" data-email="' + esc(l.email) + '">' + (paused ? "Restore access" : "Pause access") + "</button> " +
+            "</td><td>" + esc(date(l.createdAt)) + "</td><td>" + status + "</td><td>" + l.completions.length + "</td><td>" + esc(hm(mins)) + "</td><td>" +
+            '<button class="btn ' + action[2] + '" data-access="' + action[0] + '" data-email="' + esc(l.email) + '">' + action[1] + "</button> " +
             '<button class="btn btn-outline" data-reset="' + esc(l.email) + '">Reset password</button></td></tr>';
         }).join("") || '<tr><td colspan="7">No access requests yet.</td></tr>';
       }).catch(function (e) { show(msg, e.message, true); });
@@ -353,7 +361,7 @@
     $("#requests-btn").addEventListener("click", function () {
       var rows = [["Name", "Email", "Organization", "Role", "Requested", "Access", "Trainings completed"]];
       (window.__learners || []).forEach(function (l) {
-        rows.push([l.name, l.email, l.organization, l.role, l.createdAt.slice(0, 10), l.access ? "Active" : "Paused", l.completions.length]);
+        rows.push([l.name, l.email, l.organization, l.role, l.createdAt.slice(0, 10), l.type === "pending" ? "Pending" : l.access ? "Active" : "Paused", l.completions.length]);
       });
       csvDownload(rows, "training-access-requests");
     });

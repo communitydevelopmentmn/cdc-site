@@ -23,8 +23,8 @@ export default async (req) => {
     if (!String(b.role || "").trim()) return fail("Select your role.");
     if (await getUser(email)) return fail("An account with that email already exists. Log in instead.", 409);
     const user = newUser({ email, name: b.name, organization: b.organization, role: b.role, password: b.password });
-    // Free access is granted when someone requests it with their email.
-    user.freeAccess = { requestedAt: new Date().toISOString(), revokedAt: null };
+    // A request waits for an admin to approve it on training-admin.html.
+    user.freeAccess = { requestedAt: new Date().toISOString(), approvedAt: null, revokedAt: null };
     if (String(b.accessCode || "").trim()) {
       const err = await redeemCode(user, b.accessCode);
       if (err) return fail(err);

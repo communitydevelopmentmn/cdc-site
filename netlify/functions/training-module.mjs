@@ -1,7 +1,7 @@
 // GET  /api/training/module?id=ce1             lesson content for a learner with access
 // POST /api/training/heartbeat {id}            records one minute of active study time
 // POST /api/training/quiz {id, answers:[...]}  grades the competency check on the server
-import { json, fail, body, currentUser, saveUser, hasAccess, HEARTBEAT_SECONDS } from "../lib/core.mjs";
+import { json, fail, body, currentUser, saveUser, hasAccess, accessType, HEARTBEAT_SECONDS } from "../lib/core.mjs";
 import { getModule, lesson } from "../content/index.mjs";
 
 const PASS = 0.8;
@@ -9,7 +9,14 @@ const PASS = 0.8;
 export default async (req) => {
   const user = await currentUser(req);
   if (!user) return fail("Please log in.", 401);
-  if (!hasAccess(user)) return fail("Your access to the trainings is paused. Email admin@communitydevelopment.center to restore it.", 403);
+  if (!hasAccess(user)) {
+    return fail(
+      accessType(user) === "pending"
+        ? "Your access request is waiting for approval. We will email you when it is approved."
+        : "Your access to the trainings is paused. Email admin@communitydevelopment.center to restore it.",
+      403
+    );
+  }
 
   const url = new URL(req.url);
   const path = url.pathname;
