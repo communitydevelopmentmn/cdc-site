@@ -141,7 +141,7 @@
         <div class="form-card" id="auth-forms">
           <div class="auth-tabs">
             <button type="button" class="active" data-tab="signup">Request access</button>
-            <button type="button" data-tab="login">Log in</button>
+            <button type="button" data-tab="login">Already approved? Sign in</button>
           </div>
 
           <form id="signup-form" autocomplete="on">
@@ -149,16 +149,14 @@
               <label for="su-name">Full name (as it should appear on certificates)</label>
               <input type="text" id="su-name" name="name" required maxlength="120" autocomplete="name">
             </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="su-email">Email</label>
-                <input type="email" id="su-email" name="email" required autocomplete="email">
-              </div>
-              <div class="form-group">
-                <label for="su-password">Password</label>
-                <input type="password" id="su-password" name="password" required minlength="8" autocomplete="new-password">
-                <p class="hint">At least 8 characters.</p>
-              </div>
+            <div class="form-group">
+              <label for="su-email">Email</label>
+              <input type="email" id="su-email" name="email" required maxlength="254" autocomplete="email">
+              <p class="hint">No password needed. We'll use this email to approve your access and to send you sign-in links.</p>
+            </div>
+            <div class="hp-field" aria-hidden="true">
+              <label for="su-website">Leave this field empty</label>
+              <input type="text" id="su-website" name="website" tabindex="-1" autocomplete="off">
             </div>
             <div class="form-row">
               <div class="form-group">
@@ -169,12 +167,12 @@
                 <label for="su-role">Your role</label>
                 <select id="su-role" name="role" required>
                   <option value="">Select one</option>
-                  <option>Behavioral health practitioner</option>
+                  <option>Mental health practitioner (behavioral health practitioner)</option>
                   <option>Mental health rehabilitation worker</option>
                   <option>Clinical trainee</option>
                   <option>Certified peer specialist</option>
                   <option>Certified rehabilitation specialist</option>
-                  <option>Mental health professional / treatment supervisor</option>
+                  <option>Mental health professional (licensed, e.g. LICSW)</option>
                   <option>Occupational therapist</option>
                   <option>Administrator or training coordinator</option>
                   <option>Student</option>
@@ -190,22 +188,18 @@
           </form>
 
           <form id="login-form" hidden>
+            <p>Enter the email you used to request access. We'll email you a one-time sign-in link that takes you back to your saved trainings.</p>
             <div class="form-group">
               <label for="li-email">Email</label>
-              <input type="email" id="li-email" name="email" required autocomplete="email">
+              <input type="email" id="li-email" name="email" required maxlength="254" autocomplete="email">
             </div>
-            <div class="form-group">
-              <label for="li-password">Password</label>
-              <input type="password" id="li-password" name="password" required autocomplete="current-password">
-              <p class="hint">Forgot your password? Email <a href="mailto:admin@communitydevelopment.center">admin@communitydevelopment.center</a> and we'll reset it.</p>
-            </div>
-            <button type="submit" class="btn btn-primary btn-block">Log in</button>
+            <button type="submit" class="btn btn-primary btn-block">Email me a sign-in link</button>
           </form>
           <div id="auth-msg" class="notice"></div>
         </div>
 
-        <!-- Hidden Netlify form: lets Netlify email the admin about each new access request.
-             training.js submits it after a request is saved. Never shown to visitors. -->
+        <!-- Hidden Netlify form: the server submits it after saving a request, so Netlify emails
+             the admin (with a one-time Approve link). Never shown to visitors. -->
         <form name="training-access-request" data-netlify="true" netlify-honeypot="bot-field" hidden>
           <input type="hidden" name="form-name" value="training-access-request">
           <input name="bot-field">
@@ -213,7 +207,7 @@
           <input name="Email">
           <input name="Organization">
           <input name="Role">
-          <input name="Approve at">
+          <input name="Approve link">
         </form>
 
         <div class="form-card" id="signed-in" hidden>

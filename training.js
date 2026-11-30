@@ -93,33 +93,60 @@
       var f = e.target, btn = f.querySelector("button[type=submit]");
       if (!f.agree.checked) { show(msg, "Please confirm you have read how these trainings work.", true); return; }
       busy(btn, true, "Requesting access...");
-      api("signup", { body: {
-        name: f.name.value, email: f.email.value, password: f.password.value,
-        organization: f.organization.value, role: f.role.value,
+      // The server saves the request and emails the admin an Approve link.
+      api("request", { body: {
+        name: f.name.value, email: f.email.value, organization: f.organization.value,
+        role: f.role.value, website: f.website.value,
       } }).then(function () {
-        // Also send the request through Netlify Forms so the admin gets an email.
-        // The request is already saved, so a failure here must not block the learner.
-        var note = new URLSearchParams({
-          "form-name": "training-access-request",
-          "Name": f.name.value, "Email": f.email.value,
-          "Organization": f.organization.value, "Role": f.role.value,
-          "Approve at": location.origin + "/training-admin.html",
-        });
-        var done = function () { location.href = "training-portal.html?welcome=1"; };
-        var timer = setTimeout(done, 4000);
-        fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: note.toString() })
-          .catch(function () {})
-          .then(function () { clearTimeout(timer); done(); });
+        location.href = "training-portal.html?welcome=1";
       }).catch(function (err) { busy(btn, false); show(msg, err.message, true); });
     });
 
     $("#login-form").addEventListener("submit", function (e) {
       e.preventDefault();
       var f = e.target, btn = f.querySelector("button[type=submit]");
-      busy(btn, true, "Logging in...");
-      api("login", { body: { email: f.email.value, password: f.password.value } })
-        .then(function () { location.href = "training-portal.html"; })
+      busy(btn, true, "Sending...");
+      api("signin-link", { body: { email: f.email.value } })
+        .then(function (d) { busy(btn, false); f.reset(); show(msg, d.message, false); })
         .catch(function (err) { busy(btn, false); show(msg, err.message, true); });
+    });
+  }
+
+  // ---------- training-signin.html: one-time sign-in link from email ----------
+  function initSignin() {
+    var p = new URLSearchParams(location.search);
+    var msg = $("#signin-msg");
+    // Remove the token from the address bar and history right away.
+    history.replaceState(null, "", location.pathname);
+    if (!p.get("e") || !p.get("t")) { show(msg, "This sign-in link is incomplete. Request a new one from the Training page.", true); return; }
+    api("signin", { body: { e: p.get("e"), x: p.get("x"), t: p.get("t") } })
+      .then(function () { show(msg, "You're signed in. Taking you to your trainings…", false); location.replace("training-portal.html"); })
+      .catch(function (err) { $("h1").textContent = "Sign-in link didn't work"; show(msg, err.message, true); });
+  }
+
+  // ---------- training-approve.html: admin approves from the email link ----------
+  function initApprove() {
+    var p = new URLSearchParams(location.search);
+    var params = { e: p.get("e"), x: p.get("x"), t: p.get("t") };
+    var msg = $("#approve-msg");
+    var q = "approve?" + new URLSearchParams(params).toString();
+    api(q).then(function (d) {
+      var r = d.request;
+      $("#ap-name").textContent = r.name;
+      $("#ap-email").textContent = r.email;
+      $("#ap-org").textContent = r.organization;
+      $("#ap-role").textContent = r.role;
+      $("#ap-date").textContent = date(r.requestedAt);
+      $("#approve-card").hidden = false;
+      if (r.status === "free") show(msg, "This request is already approved.", false);
+    }).catch(function (err) { show(msg, err.message, true); });
+    $("#approve-btn").addEventListener("click", function (e) {
+      busy(e.target, true, "Approving...");
+      api("approve", { body: params }).then(function (d) {
+        e.target.hidden = true;
+        show(msg, "Approved. " + (d.emailed ? d.request.name + " has been emailed a sign-in link." : "Email " + d.request.name + " to let them know they can request a sign-in link from the Training page (automatic emails aren't set up yet)."), false);
+        history.replaceState(null, "", location.pathname);
+      }).catch(function (err) { busy(e.target, false); show(msg, err.message, true); });
     });
   }
 
@@ -346,8 +373,9 @@
           return "<tr><td>" + esc(l.name) + "<br><small>" + esc(l.email) + "</small></td><td>" + esc(l.organization) + (l.role ? "<br><small>" + esc(l.role) + "</small>" : "") +
             "</td><td>" + esc(date(l.createdAt)) + "</td><td>" + status + "</td><td>" + l.completions.length + "</td><td>" + esc(hm(mins)) + "</td><td>" +
             '<button class="btn ' + action[2] + '" data-access="' + action[0] + '" data-email="' + esc(l.email) + '">' + action[1] + "</button> " +
-            '<button class="btn btn-outline" data-reset="' + esc(l.email) + '">Reset password</button></td></tr>';
+            (l.access ? '<button class="btn btn-outline" data-signin="' + esc(l.email) + '">Email sign-in link</button>' : "") + "</td></tr>";
         }).join("") || '<tr><td colspan="7">No access requests yet.</td></tr>';
+        if (!d.emailConfigured) show(msg, "Automatic emails to learners aren't set up yet (RESEND_API_KEY and EMAIL_FROM in Netlify). Until then, approved learners can't receive sign-in links.", true);
       }).catch(function (e) { show(msg, e.message, true); });
     }
 
@@ -362,11 +390,14 @@
     document.addEventListener("click", function (e) {
       var t = e.target;
       if (t.dataset.access) {
-        admin(t.dataset.access, { email: t.dataset.email }).then(refresh).catch(function (err) { show(msg, err.message, true); });
+        admin(t.dataset.access, { email: t.dataset.email }).then(function (d) {
+          if (t.dataset.access === "approveAccess") show(msg, "Approved " + t.dataset.email + (d.emailed ? ". They've been emailed a sign-in link." : ". Automatic email isn't set up, so let them know yourself."), false);
+          refresh();
+        }).catch(function (err) { show(msg, err.message, true); });
       }
-      if (t.dataset.reset && confirm("Reset the password for " + t.dataset.reset + "?")) {
-        admin("resetPassword", { email: t.dataset.reset }).then(function (d) {
-          show(msg, "Temporary password for " + t.dataset.reset + ": " + d.temporaryPassword + " (give it to them privately).", false);
+      if (t.dataset.signin) {
+        admin("sendSigninLink", { email: t.dataset.signin }).then(function () {
+          show(msg, "Sign-in link emailed to " + t.dataset.signin + ".", false);
         }).catch(function (err) { show(msg, err.message, true); });
       }
     });
@@ -403,5 +434,7 @@
     if (page === "module") initModule();
     if (page === "certificate") initCertificate();
     if (page === "admin") initAdmin();
+    if (page === "signin") initSignin();
+    if (page === "approve") initApprove();
   });
 })();

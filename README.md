@@ -100,7 +100,7 @@ The route/credential-specific fields use the same show/hide pattern as the rest 
 
 ## ARMHS training portal (free, by email request)
 
-`trainings.html` (the **Training** tab) offers online ARMHS staff training **free of charge**. Anyone interested requests access by entering their name, email, organization and role. Each request waits as **Pending** until an admin clicks **Approve** on `training-admin.html`; the admin also gets an email (Netlify form "training-access-request", set up its notification like the other forms) and should email the person once approved. Access can be paused at any time.
+`trainings.html` (the **Training** tab) offers online ARMHS staff training **free of charge**. There are **no passwords**. Anyone interested requests access with their name, email, organization and role. The admin gets an email (Netlify form "training-access-request"; set up its notification like the other forms) containing a one-time **Approve** link; clicking it opens `training-approve.html`, where one button approves the request. The learner is then emailed a sign-in link automatically. To come back later, learners enter their email on the Training page and get a new one-time sign-in link (valid 30 minutes). Admins can also approve, pause, or re-send sign-in links on `training-admin.html`.
 
 **Pages**
 - `trainings.html`: public catalog (two categories), a table matching each training to its Minn. Stat. 245I.05 requirement, and the request-access / log-in form
@@ -124,10 +124,12 @@ The route/credential-specific fields use the same show/hide pattern as the rest 
 | Variable | What to put |
 | --- | --- |
 | `SESSION_SECRET` | Any long random string (40+ characters). Signs login cookies. |
-| `ADMIN_PASSWORD` | Password for `training-admin.html`. |
+| `ADMIN_PASSWORD` | Password for `training-admin.html` (at least 10 characters; 10 wrong tries lock that device out for 15 minutes). |
 | `TRAINER_NAME`, `TRAINER_CREDENTIALS` | The qualified person responsible for the training content, printed on every certificate (e.g. your clinical supervisor and their license). **Required for the certificates to meet 245I.05, subd. 2.** |
+| `RESEND_API_KEY` | From [resend.com](https://resend.com) (free plan): API Keys → Create. Sends learners their sign-in links and approval notices. |
+| `EMAIL_FROM` | e.g. `Community Development Center <training@communitydevelopment.center>`. The domain must be verified in Resend (Domains → Add → add the DNS records it shows at your domain registrar). |
 
-No Stripe variables are needed while the trainings are free. The Stripe checkout, webhook and employee access-code code is still in `netlify/functions/` (unused), so paid access can be switched back on later.
+**Security measures:** no passwords stored; one-time, expiring, signed links for approval and sign-in; rate limits on requests, sign-in emails and admin logins; a hidden spam-trap field; API accepts JSON only (blocks cross-site form posts); session cookie is HttpOnly/Secure/SameSite; security headers (Content-Security-Policy, HSTS, Permissions-Policy, frame and referrer protection) in `netlify.toml`; source files, README and package files are blocked from download. The earlier Stripe/payment code was removed (it is in Git history if paid access is ever wanted).
 
 **Local testing:** copy `.env.example` to `.env`, fill it in, then run `npm install` and `npx netlify dev`.
 

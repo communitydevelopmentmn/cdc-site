@@ -1,5 +1,9 @@
-// Shared helpers for the training functions: storage, sessions, passwords,
-// access rules, Stripe calls and time/credit bookkeeping.
+// Shared helpers for the training functions: storage, sessions, signed links,
+// rate limits, email, access rules and time/credit bookkeeping.
+//
+// Sign-in is passwordless: learners request access with their email; an admin approves
+// from a link in the notification email; learners sign back in with a one-time link
+// emailed to them (Resend). No passwords are stored.
 import { getStore } from "@netlify/blobs";
 import crypto from "node:crypto";
 
@@ -23,6 +27,8 @@ export function json(data, status = 200, headers = {}) {
 export const fail = (message, status = 400) => json({ error: message }, status);
 
 export async function body(req) {
+  // Only accept JSON bodies; a cross-site HTML form can't send application/json.
+  if (!(req.headers.get("content-type") || "").includes("application/json")) return {};
   try {
     return await req.json();
   } catch {
@@ -30,11 +36,15 @@ export async function body(req) {
   }
 }
 
+export const escapeHtml = (s) =>
+  String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
 // ---------- storage ----------
 const store = () => getStore({ name: "training", consistency: "strong" });
 const userKey = (email) => `user/${encodeURIComponent(email)}`;
 
 export const normEmail = (e) => String(e || "").trim().toLowerCase();
+export const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
 
 export async function getUser(email) {
   return (await store().get(userKey(normEmail(email)), { type: "json" })) || null;
@@ -54,39 +64,25 @@ export async function listUsers() {
   return out;
 }
 
-export async function getToken(code) {
-  return (await store().get(`token/${code}`, { type: "json" })) || null;
+// ---------- rate limiting (fixed window, stored in Blobs) ----------
+// Returns true when the action is allowed; false once `limit` hits within `windowSec`.
+export async function rateLimit(key, limit, windowSec) {
+  const k = `rate/${crypto.createHash("sha256").update(key).digest("hex")}`;
+  const now = Date.now();
+  const rec = (await store().get(k, { type: "json" })) || { start: now, count: 0 };
+  if (now - rec.start > windowSec * 1000) { rec.start = now; rec.count = 0; }
+  rec.count += 1;
+  await store().setJSON(k, rec);
+  return rec.count <= limit;
 }
-export async function saveToken(t) {
-  await store().setJSON(`token/${t.code}`, t);
-  return t;
+// Peek without counting: true when `key` has already used up its limit in this window.
+export async function rateBlocked(key, limit, windowSec) {
+  const k = `rate/${crypto.createHash("sha256").update(key).digest("hex")}`;
+  const rec = await store().get(k, { type: "json" });
+  return !!rec && Date.now() - rec.start <= windowSec * 1000 && rec.count >= limit;
 }
-export async function listTokens() {
-  const { blobs } = await store().list({ prefix: "token/" });
-  const out = [];
-  for (const b of blobs) out.push(await store().get(b.key, { type: "json" }));
-  return out.filter(Boolean);
-}
-
-export async function linkCustomer(customerId, email) {
-  await store().set(`customer/${customerId}`, normEmail(email));
-}
-export async function emailForCustomer(customerId) {
-  return (await store().get(`customer/${customerId}`)) || null;
-}
-
-// ---------- passwords ----------
-export function hashPassword(password) {
-  const salt = crypto.randomBytes(16).toString("hex");
-  const hash = crypto.scryptSync(password, salt, 64).toString("hex");
-  return `${salt}:${hash}`;
-}
-export function checkPassword(password, stored) {
-  if (!stored || !stored.includes(":")) return false;
-  const [salt, hash] = stored.split(":");
-  const test = crypto.scryptSync(password, salt, 64);
-  const real = Buffer.from(hash, "hex");
-  return real.length === test.length && crypto.timingSafeEqual(real, test);
+export function clientIp(req) {
+  return req.headers.get("x-nf-client-connection-ip") || req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
 }
 
 // ---------- sessions (signed cookie, no server-side session store) ----------
@@ -94,11 +90,12 @@ const COOKIE = "cdc_training";
 const SESSION_DAYS = 30;
 
 const b64url = (buf) => Buffer.from(buf).toString("base64url");
-const sign = (data) => crypto.createHmac("sha256", env("SESSION_SECRET")).update(data).digest("base64url");
+const hmac = (data) => crypto.createHmac("sha256", env("SESSION_SECRET")).update(data).digest("base64url");
+const safeEqual = (a, b) => typeof a === "string" && typeof b === "string" && a.length === b.length && crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));
 
 export function sessionCookie(email) {
   const payload = b64url(JSON.stringify({ e: normEmail(email), x: Date.now() + SESSION_DAYS * 864e5 }));
-  const value = `${payload}.${sign(payload)}`;
+  const value = `${payload}.${hmac(`session|${payload}`)}`;
   return `${COOKIE}=${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_DAYS * 86400}`;
 }
 export const clearCookie = () => `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
@@ -108,9 +105,7 @@ export function sessionEmail(req) {
   const match = raw.split(/;\s*/).find((c) => c.startsWith(`${COOKIE}=`));
   if (!match) return null;
   const [payload, sig] = match.slice(COOKIE.length + 1).split(".");
-  if (!payload || !sig) return null;
-  const expected = sign(payload);
-  if (sig.length !== expected.length || !crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) return null;
+  if (!payload || !safeEqual(sig, hmac(`session|${payload}`))) return null;
   try {
     const { e, x } = JSON.parse(Buffer.from(payload, "base64url").toString());
     return x > Date.now() ? e : null;
@@ -124,26 +119,81 @@ export async function currentUser(req) {
   return email ? await getUser(email) : null;
 }
 
+// ---------- signed one-time links ----------
+// purpose: "approve" (admin approval link) or "signin" (learner sign-in link).
+// `nonce` is stored on the user and changed after use, so each link works once.
+export function linkToken(purpose, email, nonce, expiresAt) {
+  return hmac(`${purpose}|${normEmail(email)}|${nonce}|${expiresAt}`);
+}
+export function checkLinkToken(purpose, email, nonce, expiresAt, token) {
+  if (!nonce || !expiresAt || Number(expiresAt) < Date.now()) return false;
+  return safeEqual(token, linkToken(purpose, email, nonce, expiresAt));
+}
+export const newNonce = () => crypto.randomBytes(16).toString("base64url");
+
+// ---------- links back to the site ----------
+// Only build links for our own hosts, so a forged Host header can't redirect emailed links.
+export function siteUrl(req) {
+  if (process.env.SITE_URL) return process.env.SITE_URL.replace(/\/$/, "");
+  const origin = new URL(req.url).origin;
+  const host = new URL(origin).hostname;
+  const ok = host === "localhost" || host === "127.0.0.1" || host.endsWith("communitydevelopment.center") || host.endsWith(".netlify.app");
+  return ok ? origin : "https://communitydevelopment.center";
+}
+
+// ---------- email ----------
+// Learner emails (sign-in links, approval notices) go through Resend.
+// Local testing (`netlify dev`) prints emails to the terminal instead of sending them.
+const localDev = () => process.env.NETLIFY_DEV === "true" && !process.env.RESEND_API_KEY;
+export const emailConfigured = () => localDev() || !!(process.env.RESEND_API_KEY && process.env.EMAIL_FROM);
+
+export async function sendEmail({ to, subject, html, text }) {
+  if (localDev()) {
+    console.log(`\n[local email] To: ${to}\nSubject: ${subject}\n${text}\n`);
+    return;
+  }
+  if (!emailConfigured()) throw new Error("Email is not configured (RESEND_API_KEY / EMAIL_FROM).");
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from: process.env.EMAIL_FROM, to: [to], subject, html, text }),
+  });
+  if (!res.ok) throw new Error(`Email failed (${res.status}): ${(await res.text()).slice(0, 200)}`);
+}
+
+// Admin notifications go through the site's Netlify form "training-access-request",
+// whose email notification the admin set up in Netlify. Posting it from the server
+// keeps the approve link out of the requester's hands.
+export async function notifyAdmin(req, fields) {
+  if (process.env.NETLIFY_DEV === "true") console.log("\n[local admin notification]", JSON.stringify(fields), "\n");
+  const params = new URLSearchParams({ "form-name": "training-access-request", ...fields });
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 5000);
+  try {
+    const res = await fetch(`${siteUrl(req)}/`, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: params.toString(),
+      signal: ctrl.signal,
+    });
+    if (!res.ok) console.error("Admin notification form returned", res.status);
+  } catch (e) {
+    console.error("Admin notification failed:", e.message);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 // ---------- access rules ----------
-// Trainings are currently free: anyone who requests access with their email gets it
-// (user.freeAccess) once an admin approves the request, until an admin pauses it. Employee codes and the Stripe
-// subscription path are kept so paid access can be switched back on later.
+// Trainings are free. A request waits as "pending" until an admin approves it,
+// and an admin can pause access at any time.
 export function hasAccess(user) {
-  if (!user) return false;
-  if (user.freeAccess && user.freeAccess.approvedAt && !user.freeAccess.revokedAt) return true;
-  if (user.employee && !user.employee.revokedAt) return true;
-  const s = user.subscription;
-  if (!s) return false;
-  const live = ["active", "trialing"].includes(s.status);
-  const notExpired = !s.currentPeriodEnd || s.currentPeriodEnd * 1000 > Date.now();
-  return live && notExpired;
+  return !!(user && user.freeAccess && user.freeAccess.approvedAt && !user.freeAccess.revokedAt);
 }
 
 export function accessType(user) {
-  if (user.freeAccess) return user.freeAccess.revokedAt ? "revoked" : user.freeAccess.approvedAt ? "free" : "pending";
-  if (user.employee && !user.employee.revokedAt) return "employee";
-  if (user.subscription) return `subscription (${user.subscription.status})`;
-  return "none";
+  if (!user.freeAccess) return "none";
+  return user.freeAccess.revokedAt ? "revoked" : user.freeAccess.approvedAt ? "free" : "pending";
 }
 
 export function publicUser(user) {
@@ -154,13 +204,6 @@ export function publicUser(user) {
     role: user.role || "",
     access: hasAccess(user),
     accessType: accessType(user),
-    subscription: user.subscription
-      ? {
-          status: user.subscription.status,
-          currentPeriodEnd: user.subscription.currentPeriodEnd,
-          cancelAtPeriodEnd: !!user.subscription.cancelAtPeriodEnd,
-        }
-      : null,
     inProgress: Object.fromEntries(
       Object.entries(user.inProgress || {}).map(([id, p]) => [id, { seconds: p.seconds, startedAt: p.startedAt }])
     ),
@@ -168,115 +211,20 @@ export function publicUser(user) {
   };
 }
 
-export function newUser({ email, name, organization, role, password }) {
+export function newUser({ email, name, organization, role }) {
   return {
     email: normEmail(email),
     name: String(name || "").trim().slice(0, 120),
     organization: String(organization || "").trim().slice(0, 160),
     role: String(role || "").trim().slice(0, 80),
-    passwordHash: hashPassword(password),
     createdAt: new Date().toISOString(),
-    employee: null,
-    subscription: null,
-    stripeCustomerId: null,
+    freeAccess: { requestedAt: new Date().toISOString(), approvedAt: null, revokedAt: null },
     inProgress: {},
     completions: [],
   };
-}
-
-// ---------- access codes (single use, issued by the admin to employees) ----------
-export function newCode() {
-  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // no 0/O/1/I
-  const pick = () => Array.from(crypto.randomBytes(4), (b) => alphabet[b % alphabet.length]).join("");
-  return `CDC-${pick()}-${pick()}`;
-}
-
-export async function redeemCode(user, rawCode) {
-  const code = String(rawCode || "").trim().toUpperCase();
-  if (!code) return "Enter an access code.";
-  const t = await getToken(code);
-  if (!t) return "That access code was not found.";
-  if (t.revokedAt) return "That access code has been cancelled.";
-  if (t.redeemedBy && t.redeemedBy !== user.email) return "That access code has already been used.";
-  t.redeemedBy = user.email;
-  t.redeemedAt = t.redeemedAt || new Date().toISOString();
-  await saveToken(t);
-  user.employee = { code, note: t.note || "", grantedAt: t.redeemedAt, revokedAt: null };
-  return null;
-}
-
-// ---------- Stripe (REST API, no SDK) ----------
-function form(obj, prefix = "", out = new URLSearchParams()) {
-  for (const [k, v] of Object.entries(obj)) {
-    if (v === undefined || v === null) continue;
-    const key = prefix ? `${prefix}[${k}]` : k;
-    if (typeof v === "object") form(v, key, out);
-    else out.append(key, String(v));
-  }
-  return out;
-}
-
-export async function stripe(method, path, params) {
-  const res = await fetch(`https://api.stripe.com/v1/${path}`, {
-    method,
-    headers: {
-      Authorization: `Bearer ${env("STRIPE_SECRET_KEY")}`,
-      "Content-Type": "application/x-www-form-urlencoded",
-    },
-    body: params && method !== "GET" ? form(params) : undefined,
-  });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data?.error?.message || `Stripe error ${res.status}`);
-  return data;
-}
-
-export function applySubscription(user, sub) {
-  user.subscription = {
-    id: sub.id,
-    status: sub.status,
-    currentPeriodEnd: sub.current_period_end ?? sub.items?.data?.[0]?.current_period_end ?? null,
-    cancelAtPeriodEnd: !!sub.cancel_at_period_end,
-  };
-  return user;
-}
-
-// Pull the latest subscription for this customer straight from Stripe.
-// Used right after checkout so access does not depend on the webhook arriving first.
-export async function refreshFromStripe(user) {
-  if (!user.stripeCustomerId || !process.env.STRIPE_SECRET_KEY) return user;
-  const list = await stripe("GET", `subscriptions?customer=${user.stripeCustomerId}&status=all&limit=5`);
-  const sub = (list.data || []).sort((a, b) => b.created - a.created)[0];
-  if (sub) applySubscription(user, sub);
-  return user;
-}
-
-export function verifyStripeSignature(rawBody, header, secret, toleranceSec = 300) {
-  if (!header) return false;
-  const parts = Object.fromEntries(
-    header.split(",").map((p) => {
-      const i = p.indexOf("=");
-      return [p.slice(0, i), p.slice(i + 1)];
-    })
-  );
-  const sigs = header
-    .split(",")
-    .filter((p) => p.startsWith("v1="))
-    .map((p) => p.slice(3));
-  const t = Number(parts.t);
-  if (!t || !sigs.length) return false;
-  if (Math.abs(Date.now() / 1000 - t) > toleranceSec) return false;
-  const expected = crypto.createHmac("sha256", secret).update(`${t}.${rawBody}`).digest("hex");
-  return sigs.some(
-    (s) => s.length === expected.length && crypto.timingSafeEqual(Buffer.from(s), Buffer.from(expected))
-  );
 }
 
 // ---------- learning time ----------
 // The page sends a heartbeat each minute while the learner is active on a lesson.
 // Credit for a module = time actually recorded, capped at the module's length.
 export const HEARTBEAT_SECONDS = 60;
-
-export function siteUrl(req) {
-  // The request's own origin works for production, deploy previews and local dev alike.
-  return process.env.SITE_URL_OVERRIDE || new URL(req.url).origin;
-}
