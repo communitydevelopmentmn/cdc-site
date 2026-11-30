@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ARMHS Staff Training | Community Development Center</title>
+<title>ARMHS Staff Training and CEUs | Community Development Center</title>
 <meta name="description" content="Online Minnesota ARMHS staff training: orientation and annual required training plus the 30-hour biennial continuing education under Minn. Stat. 245I.05. $30 per person per year.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,25 +68,25 @@
   <section class="hero" style="padding-bottom:48px;">
     <div class="container two-col" style="align-items:center;">
       <div class="reveal in-view">
-        <span class="eyebrow">ARMHS Staff Training</span>
+        <span class="eyebrow">ARMHS Staff Training · CEUs for Unlicensed Staff</span>
         <h1>Minnesota ARMHS training your staff actually need</h1>
-        <p>Online, self-paced training built around Minnesota Statutes chapter 245I: the orientation and annual training every staff person needs, and the 30 hours of training every two years required for practitioners, trainees, peer specialists and rehabilitation workers.</p>
+        <p>Online, self-paced training built around Minnesota Statutes chapter 245I: the orientation and annual training every staff person needs, the required pre-service and 90-day topics, and the 30 hours of training every two years for practitioners, trainees, peer specialists and rehabilitation workers.</p>
         <div class="hero-actions">
-          <a href="#account" class="btn btn-primary btn-large">Get started</a>
-          <a href="#catalog" class="btn btn-outline btn-large">See the trainings</a>
+          <a href="#account" class="btn btn-primary btn-large">Request free access</a>
+          <a href="#requirements" class="btn btn-outline btn-large">Match trainings to 245I.05</a>
         </div>
       </div>
       <div class="reveal in-view">
         <div class="price-card">
-          <div class="price-amount">$30 <small>per person / year</small></div>
+          <div class="price-amount">Free <small>request access with your email</small></div>
           <ul class="check-list">
-            <li>Every training in both categories</li>
+            <li>All 14 trainings (CEUs) in both categories</li>
             <li>Competency check with each module (80% to pass)</li>
-            <li>Printable certificate with the details 245I.05 requires</li>
+            <li>A CEU certificate for every training, with the documentation 245I.05, subd. 2 requires</li>
+            <li>Each certificate lists the 245I.05 requirement it meets</li>
             <li>Study time tracked toward your 30 hours</li>
-            <li>Cancel anytime from your account</li>
           </ul>
-          <p class="hint">Community Development Center staff: use the access code from your supervisor when you sign up, and your trainings are free.</p>
+          <p class="hint">Enter your email below to request access. You can start right away.</p>
         </div>
       </div>
     </div>
@@ -103,19 +103,36 @@
     </div>
   </section>
 
-  <section class="section-alt" id="account">
+  <section class="section-alt" id="requirements">
+    <div class="container">
+      <div class="section-head reveal in-view">
+        <span class="eyebrow">Minnesota Statutes, section 245I.05</span>
+        <h2>Which training meets which requirement</h2>
+        <p>Use this table with your organization's written training plan (245I.05, subd. 1). Every certificate also lists the requirement it documents.</p>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data-table" id="req-table">
+          <thead><tr><th>Requirement</th><th>Who needs it</th><th>Trainings that cover it</th></tr></thead>
+          <tbody><tr><td colspan="3">Loading...</td></tr></tbody>
+        </table>
+      </div>
+      <p class="hint" style="margin-top:16px;">Your employer decides how these trainings fit its training plan, verifies your prior training, and keeps your certificates in your personnel file (245I.05, subd. 1 and 2; 245I.07).</p>
+    </div>
+  </section>
+
+  <section id="account">
     <div class="container two-col">
       <div class="reveal in-view">
-        <span class="eyebrow">Your account</span>
-        <h2>Create an account or log in</h2>
-        <p>Use your own email address. Your name appears on your certificates exactly as you enter it.</p>
+        <span class="eyebrow">Free access</span>
+        <h2>Request access to the trainings</h2>
+        <p>Enter your email to request access. It's free, and you can start right away. Use your own email address; your name appears on your certificates exactly as you enter it.</p>
         <div class="card" style="height:auto;">
           <h3>How these trainings work</h3>
           <ul style="color:var(--text-muted); padding-left:20px; margin:0;">
             <li style="margin-bottom:8px;">You are credited the study time actually recorded while you work through a module, up to that module's length.</li>
             <li style="margin-bottom:8px;">Your employer decides which topics meet its training plan and keeps your certificates in your personnel file.</li>
             <li style="margin-bottom:8px;">These trainings don't replace your employer's own orientation to its policies, procedures and your specific clients.</li>
-            <li>These are not board-approved CEUs. They are training hours documented for Minn. Stat. 245I.05.</li>
+            <li>These CEUs are for <strong>unlicensed ARMHS staff</strong> (behavioral health practitioners, rehabilitation workers, clinical trainees and peer specialists) working under a mental health professional's supervision. They document the training hours Minn. Stat. 245I.05 requires. They are not approved by a licensing board for license renewal, so licensed professionals such as an LICSW or LPCC need board-approved CEUs elsewhere.</li>
           </ul>
         </div>
       </div>
@@ -123,7 +140,7 @@
       <div class="reveal in-view">
         <div class="form-card" id="auth-forms">
           <div class="auth-tabs">
-            <button type="button" class="active" data-tab="signup">Create account</button>
+            <button type="button" class="active" data-tab="signup">Request access</button>
             <button type="button" data-tab="login">Log in</button>
           </div>
 
@@ -143,20 +160,33 @@
                 <p class="hint">At least 8 characters.</p>
               </div>
             </div>
-            <div class="form-group">
-              <label for="su-org">Organization (optional)</label>
-              <input type="text" id="su-org" name="organization" maxlength="160" autocomplete="organization">
-            </div>
-            <div class="form-group">
-              <label for="su-code">Employee access code (CDC staff only)</label>
-              <input type="text" id="su-code" name="accessCode" placeholder="CDC-XXXX-XXXX" autocomplete="off">
-              <p class="hint">Leave blank if you don't have one. You'll go to secure checkout ($30/year) next.</p>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="su-org">Organization</label>
+                <input type="text" id="su-org" name="organization" required maxlength="160" autocomplete="organization" placeholder="Your employer, or &quot;Independent&quot;">
+              </div>
+              <div class="form-group">
+                <label for="su-role">Your role</label>
+                <select id="su-role" name="role" required>
+                  <option value="">Select one</option>
+                  <option>Behavioral health practitioner</option>
+                  <option>Mental health rehabilitation worker</option>
+                  <option>Clinical trainee</option>
+                  <option>Certified peer specialist</option>
+                  <option>Certified rehabilitation specialist</option>
+                  <option>Mental health professional / treatment supervisor</option>
+                  <option>Occupational therapist</option>
+                  <option>Administrator or training coordinator</option>
+                  <option>Student</option>
+                  <option>Other</option>
+                </select>
+              </div>
             </div>
             <div class="checkbox-row form-group">
               <input type="checkbox" id="su-agree" name="agree">
-              <label for="su-agree">I've read how these trainings work, including that time is credited as recorded and that they are not board-approved CEUs.</label>
+              <label for="su-agree">I've read how these trainings work, including that time is credited as recorded and that these CEUs are for unlicensed ARMHS staff, not license renewal. Community Development Center may contact me by email about these trainings.</label>
             </div>
-            <button type="submit" class="btn btn-primary btn-block">Create account</button>
+            <button type="submit" class="btn btn-primary btn-block">Request free access</button>
           </form>
 
           <form id="login-form" hidden>

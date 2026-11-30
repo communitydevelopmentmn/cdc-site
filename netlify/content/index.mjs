@@ -24,11 +24,40 @@ export const CATEGORIES = [
   },
   {
     id: "ce30",
-    title: "30-Hour Biennial Continuing Education",
+    title: "30-Hour Biennial Continuing Education (CEUs)",
     description:
-      "Every staff person qualified under 245I.04 who is not a mental health professional needs 30 hours of training every two years. These modules plus two years of the annual refreshers add up to 30 hours.",
+      "CEUs for unlicensed ARMHS staff working under a mental health professional's treatment supervision. Every staff person qualified under 245I.04 who is not a mental health professional needs 30 hours of training every two years. These modules plus two years of the annual refreshers add up to 30 hours.",
     citation: "Minn. Stat. 245I.05, subd. 4(b)",
   },
+];
+
+// Which Minn. Stat. 245I.05 training requirement(s) each module documents. Shown in the
+// catalog and printed on certificates so employers can match them to their training plan.
+export const MEETS = {
+  or1: ["245I.05, subd. 3(a)(1): vulnerable adult maltreatment (245A.65, subd. 3), within 72 hours of first direct contact", "245I.05, subd. 4(a): annual training"],
+  or2: ["245I.05, subd. 3(a)(2): maltreatment of minors reporting (ch. 260E), within 72 hours of first direct contact", "245I.05, subd. 4(a): annual training"],
+  or3: ["245I.05, subd. 3(b)(1)-(3): client rights (245I.12), Minnesota Health Records Act and privacy, emergency procedures, before first direct contact", "245I.05, subd. 4(a): annual training"],
+  or4: ["245I.05, subd. 3(b)(5): professional boundaries, before first direct contact", "Supports 245I.05, subd. 3(b)(4) and (6): job duties, program policies and each client's needs, which the employer must complete"],
+  ce1: ["245I.05, subd. 3(d)(2): person-centered individual treatment plans, within 90 days of first adult client contact", "245I.05, subd. 4(b): 30 hours every two years"],
+  ce2: ["245I.05, subd. 4(b): 30 hours every two years"],
+  ce3: ["245I.05, subd. 3(c)(1)-(2): mental illnesses; client recovery and resiliency (pre-service topics)", "245I.05, subd. 4(b): 30 hours every two years"],
+  ce4: ["245I.05, subd. 3(c)(3): mental health de-escalation techniques (pre-service topic)", "245I.05, subd. 4(b): 30 hours every two years"],
+  ce5: ["245I.05, subd. 3(c)(4): co-occurring mental illness and substance use disorders (pre-service topic)", "245I.05, subd. 3(d)(3): co-occurring substance use disorders, within 90 days", "245I.05, subd. 4(b): 30 hours every two years"],
+  ce6: ["245I.05, subd. 3(c)(5): psychotropic medications and side effects, including tardive dyskinesia (pre-service topic)", "245I.05, subd. 5(a): topics for staff who observe self-administration (not medication administration training under subd. 5(b))", "245I.05, subd. 4(b): 30 hours every two years"],
+  ce7: ["245I.05, subd. 3(d)(1): trauma-informed care and secondary trauma, within 90 days of first adult client contact", "245I.05, subd. 4(b): 30 hours every two years"],
+  ce8: ["245I.05, subd. 3(d)(4): culturally responsive treatment practices, within 90 days of first adult client contact", "245I.05, subd. 4(b): 30 hours every two years"],
+  ce9: ["245I.05, subd. 4(b): 30 hours every two years", "Refresher for 245I.05, subd. 3(b)(5): professional boundaries"],
+  ce10: ["245I.05, subd. 4(b): 30 hours every two years"],
+};
+
+// The statute's training requirements, and which modules address each one.
+export const REQUIREMENTS = [
+  { req: "Within 72 hours of first direct contact", cite: "245I.05, subd. 3(a)", who: "All staff", modules: ["or1", "or2"], note: "" },
+  { req: "Before first direct contact", cite: "245I.05, subd. 3(b)", who: "All staff", modules: ["or3", "or4"], note: "The employer must also cover its own job duties, policies and each client's specific needs." },
+  { req: "30 hours of pre-service training before first direct contact", cite: "245I.05, subd. 3(c)", who: "Mental health rehabilitation workers, mental health behavioral aides, and behavioral health practitioners who qualify under 245I.04, subd. 4 routes that require it", modules: ["ce3", "ce4", "ce5", "ce6"], note: "These modules cover all five required topics in about 10 hours. The employer must document the rest of the 30 hours." },
+  { req: "Within 90 days of first adult client contact", cite: "245I.05, subd. 3(d)", who: "Behavioral health practitioners, certified peer specialists, mental health rehabilitation workers", modules: ["ce7", "ce1", "ce5", "ce8"], note: "" },
+  { req: "Every year", cite: "245I.05, subd. 4(a)", who: "All staff with direct client contact", modules: ["or1", "or2", "or3"], note: "" },
+  { req: "30 hours every two years", cite: "245I.05, subd. 4(b)", who: "Every staff person qualified under 245I.04 who is not a mental health professional", modules: ["ce1", "ce2", "ce3", "ce4", "ce5", "ce6", "ce7", "ce8", "ce9", "ce10", "or1", "or2", "or3"], note: "24 hours of modules plus two years of the 3-hour annual refreshers. Topics must fit the employer's training plan." },
 ];
 
 // Spread correct answers evenly across A-D so a quiz can't be passed by always guessing
@@ -73,8 +102,19 @@ export function catalog() {
       citation: m.citation,
       summary: m.summary,
       objectives: m.objectives,
+      meets: MEETS[m.id] || [],
       questions: m.quiz.length,
     })),
+  }));
+}
+
+export function requirements() {
+  return REQUIREMENTS.map((r) => ({
+    ...r,
+    modules: r.modules.map((id) => {
+      const m = MODULES.find((x) => x.id === id);
+      return { id, title: m.title, minutes: m.minutes };
+    }),
   }));
 }
 

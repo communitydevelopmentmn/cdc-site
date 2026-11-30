@@ -19,8 +19,12 @@ export default async (req) => {
     if (!EMAIL_RE.test(email)) return fail("Enter a valid email address.");
     if (!String(b.name || "").trim()) return fail("Enter your full name as it should appear on certificates.");
     if (String(b.password || "").length < 8) return fail("Password must be at least 8 characters.");
+    if (!String(b.organization || "").trim()) return fail("Enter your organization (or \"Independent\").");
+    if (!String(b.role || "").trim()) return fail("Select your role.");
     if (await getUser(email)) return fail("An account with that email already exists. Log in instead.", 409);
-    const user = newUser({ email, name: b.name, organization: b.organization, password: b.password });
+    const user = newUser({ email, name: b.name, organization: b.organization, role: b.role, password: b.password });
+    // Free access is granted when someone requests it with their email.
+    user.freeAccess = { requestedAt: new Date().toISOString(), revokedAt: null };
     if (String(b.accessCode || "").trim()) {
       const err = await redeemCode(user, b.accessCode);
       if (err) return fail(err);

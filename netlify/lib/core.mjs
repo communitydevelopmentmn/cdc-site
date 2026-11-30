@@ -125,10 +125,12 @@ export async function currentUser(req) {
 }
 
 // ---------- access rules ----------
-// Employees (redeemed an access code) get free access until revoked.
-// Everyone else needs an active or trialing Stripe subscription.
+// Trainings are currently free: anyone who requests access with their email gets it
+// (user.freeAccess) until an admin revokes it. Employee codes and the Stripe
+// subscription path are kept so paid access can be switched back on later.
 export function hasAccess(user) {
   if (!user) return false;
+  if (user.freeAccess && !user.freeAccess.revokedAt) return true;
   if (user.employee && !user.employee.revokedAt) return true;
   const s = user.subscription;
   if (!s) return false;
@@ -137,13 +139,21 @@ export function hasAccess(user) {
   return live && notExpired;
 }
 
+export function accessType(user) {
+  if (user.freeAccess) return user.freeAccess.revokedAt ? "revoked" : "free";
+  if (user.employee && !user.employee.revokedAt) return "employee";
+  if (user.subscription) return `subscription (${user.subscription.status})`;
+  return "none";
+}
+
 export function publicUser(user) {
   return {
     email: user.email,
     name: user.name,
     organization: user.organization || "",
+    role: user.role || "",
     access: hasAccess(user),
-    accessType: user.employee && !user.employee.revokedAt ? "employee" : user.subscription ? "subscription" : "none",
+    accessType: accessType(user),
     subscription: user.subscription
       ? {
           status: user.subscription.status,
@@ -158,11 +168,12 @@ export function publicUser(user) {
   };
 }
 
-export function newUser({ email, name, organization, password }) {
+export function newUser({ email, name, organization, role, password }) {
   return {
     email: normEmail(email),
     name: String(name || "").trim().slice(0, 120),
     organization: String(organization || "").trim().slice(0, 160),
+    role: String(role || "").trim().slice(0, 80),
     passwordHash: hashPassword(password),
     createdAt: new Date().toISOString(),
     employee: null,

@@ -72,7 +72,6 @@
       <p><strong>Access:</strong> <span id="access-status">Loading...</span></p>
       <div class="hero-actions" style="margin-top:12px;">
         <a href="training-certificate.html?c=all" class="btn btn-outline">Print my full training record</a>
-        <button type="button" id="manage-billing" class="btn btn-outline" hidden>Manage subscription</button>
         <button type="button" id="logout-btn" class="btn btn-outline">Log out</button>
       </div>
       <div id="portal-msg" class="notice"></div>
@@ -86,18 +85,8 @@
 
   <section style="padding-top:24px;">
     <div class="container">
-      <div id="no-access" class="two-col" hidden>
-        <div class="price-card">
-          <div class="price-amount">$30 <small>per person / year</small></div>
-          <p>Subscribe to unlock every training in both categories.</p>
-          <button type="button" id="subscribe-btn" class="btn btn-primary btn-block">Subscribe with secure checkout</button>
-        </div>
-        <form id="redeem-form" class="form-card">
-          <h3>Community Development Center staff</h3>
-          <p>Enter the employee access code from your supervisor for free access.</p>
-          <div class="form-group"><label for="rd-code">Access code</label><input type="text" id="rd-code" name="accessCode" required placeholder="CDC-XXXX-XXXX" autocomplete="off"></div>
-          <button type="submit" class="btn btn-primary">Apply code</button>
-        </form>
+      <div id="no-access" class="notice error" hidden>
+        Your access to the trainings is paused. Your completed trainings and certificates are still available above. To restore access, email <a href="mailto:admin@communitydevelopment.center">admin@communitydevelopment.center</a>.
       </div>
       <div id="training-lists" hidden></div>
     </div>

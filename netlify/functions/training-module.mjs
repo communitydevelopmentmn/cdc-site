@@ -9,7 +9,7 @@ const PASS = 0.8;
 export default async (req) => {
   const user = await currentUser(req);
   if (!user) return fail("Please log in.", 401);
-  if (!hasAccess(user)) return fail("Your account does not have an active subscription or employee access.", 403);
+  if (!hasAccess(user)) return fail("Your access to the trainings is paused. Email admin@communitydevelopment.center to restore it.", 403);
 
   const url = new URL(req.url);
   const path = url.pathname;

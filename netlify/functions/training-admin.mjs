@@ -4,7 +4,7 @@
 import crypto from "node:crypto";
 import {
   json, fail, body, env, newCode, saveToken, getToken, listTokens, listUsers, getUser, saveUser,
-  hashPassword, hasAccess,
+  hashPassword, hasAccess, accessType,
 } from "../lib/core.mjs";
 
 function authorized(req) {
@@ -59,24 +59,25 @@ export default async (req) => {
           email: u.email,
           name: u.name,
           organization: u.organization,
+          role: u.role || "",
           createdAt: u.createdAt,
           access: hasAccess(u),
-          type:
-            u.employee && !u.employee.revokedAt
-              ? "employee"
-              : u.subscription
-                ? `subscription (${u.subscription.status})`
-                : "none",
+          type: accessType(u),
           employeeCode: u.employee?.code || "",
           completions: u.completions || [],
         })),
       });
     }
+    case "revokeAccess":
+    case "restoreAccess":
     case "revokeEmployee":
     case "restoreEmployee": {
       const u = await getUser(b.email);
-      if (!u?.employee) return fail("That learner has no employee access.", 404);
-      u.employee.revokedAt = b.action === "revokeEmployee" ? new Date().toISOString() : null;
+      if (!u) return fail("Learner not found.", 404);
+      const revoke = b.action.startsWith("revoke") ? new Date().toISOString() : null;
+      if (!u.freeAccess && !u.employee) u.freeAccess = { requestedAt: u.createdAt, revokedAt: null };
+      if (u.freeAccess) u.freeAccess.revokedAt = revoke;
+      if (u.employee) u.employee.revokedAt = revoke;
       await saveUser(u);
       return json({ ok: true });
     }

@@ -45,20 +45,18 @@
     return (user.completions || []).filter(function (c) { return c.moduleId === moduleId; })
       .sort(function (a, b) { return b.completedAt.localeCompare(a.completedAt); })[0] || null;
   }
-  function startCheckout(btn, msgEl) {
-    busy(btn, true, "Opening secure checkout...");
-    return api("checkout", { body: {} })
-      .then(function (d) { location.href = d.url; })
-      .catch(function (e) { busy(btn, false); show(msgEl, e.message, true); });
-  }
-
   // ---------- trainings.html: catalog + sign up / log in ----------
   function initCatalog() {
     var listEl = $("#catalog");
     var msg = $("#auth-msg");
-    if (param("checkout") === "cancelled") show(msg, "Checkout was cancelled. You can subscribe any time from your account.", false);
 
     api("catalog").then(function (data) {
+      var reqBody = $("#req-table tbody");
+      if (reqBody) reqBody.innerHTML = data.requirements.map(function (r) {
+        return "<tr><td><strong>" + esc(r.req) + "</strong><br><small>Minn. Stat. " + esc(r.cite) + "</small></td><td>" + esc(r.who) + "</td><td>" +
+          r.modules.map(function (m) { return esc(m.title) + " <small>(" + esc(hm(m.minutes)) + ")</small>"; }).join("<br>") +
+          (r.note ? '<br><small class="hint">' + esc(r.note) + "</small>" : "") + "</td></tr>";
+      }).join("");
       listEl.innerHTML = data.categories.map(function (cat) {
         var total = cat.modules.reduce(function (s, m) { return s + m.minutes; }, 0);
         return '<div class="category-block reveal in-view">' +
@@ -67,7 +65,8 @@
           '<div class="module-list">' + cat.modules.map(function (m) {
             return '<div class="module-card"><h3>' + esc(m.title) + "</h3><p>" + esc(m.summary) + "</p>" +
               '<div class="module-meta"><span class="pill">Up to ' + esc(hm(m.minutes)) + '</span><span class="pill">' + esc(m.frequency) +
-              '</span><span class="pill">' + m.questions + "-question competency check</span></div></div>";
+              '</span><span class="pill">' + m.questions + "-question competency check</span></div>" +
+              (m.meets && m.meets.length ? '<p class="hint" style="margin-top:6px;"><strong>Meets:</strong> ' + m.meets.map(esc).join("; ") + "</p>" : "") + "</div>";
           }).join("") + "</div></div>";
       }).join("");
     }).catch(function () { listEl.innerHTML = '<p class="notice error">The course list could not be loaded. Please refresh the page.</p>'; });
@@ -93,13 +92,12 @@
       e.preventDefault();
       var f = e.target, btn = f.querySelector("button[type=submit]");
       if (!f.agree.checked) { show(msg, "Please confirm you have read how these trainings work.", true); return; }
-      busy(btn, true, "Creating account...");
+      busy(btn, true, "Requesting access...");
       api("signup", { body: {
         name: f.name.value, email: f.email.value, password: f.password.value,
-        organization: f.organization.value, accessCode: f.accessCode.value,
-      } }).then(function (d) {
-        if (d.user.access) { location.href = "training-portal.html?welcome=1"; return; }
-        return startCheckout(btn, msg);
+        organization: f.organization.value, role: f.role.value,
+      } }).then(function () {
+        location.href = "training-portal.html?welcome=1";
       }).catch(function (err) { busy(btn, false); show(msg, err.message, true); });
     });
 
@@ -116,18 +114,10 @@
   // ---------- training-portal.html: dashboard ----------
   function initPortal() {
     var msg = $("#portal-msg");
-    var tries = 0;
 
     function load() {
       return Promise.all([api("me"), api("catalog")]).then(function (res) {
         render(res[0].user, res[1]);
-        // Coming back from Stripe: the subscription can take a few seconds to register.
-        if (param("checkout") === "success" && !res[0].user.access && tries++ < 8) {
-          show(msg, "Payment received. Activating your subscription...", false);
-          setTimeout(load, 2500);
-        } else if (param("checkout") === "success" && res[0].user.access) {
-          show(msg, "Thank you! Your subscription is active. Start any training below.", false);
-        }
       }).catch(function (e) {
         if (e.status === 401) { location.href = "trainings.html#account"; return; }
         show(msg, e.message, true);
@@ -136,15 +126,9 @@
 
     function render(user, cat) {
       $("#learner-name").textContent = user.name;
-      if (param("welcome")) show(msg, "Welcome! Your employee access code was accepted, and all trainings are free for you.", false);
+      if (param("welcome")) show(msg, "Your access request was approved. All trainings are free. Start with any module below.", false);
 
-      var accessEl = $("#access-status");
-      if (user.accessType === "employee") accessEl.textContent = "Employee access (free)";
-      else if (user.access) {
-        var s = user.subscription;
-        accessEl.textContent = "Subscription active" + (s && s.currentPeriodEnd ? (s.cancelAtPeriodEnd ? " until " : ", renews ") + date(new Date(s.currentPeriodEnd * 1000).toISOString()) : "");
-      } else accessEl.textContent = "No active subscription";
-      $("#manage-billing").hidden = user.accessType !== "subscription";
+      $("#access-status").textContent = user.access ? "Free access" : "Access paused";
       $("#no-access").hidden = user.access;
       $("#training-lists").hidden = !user.access;
 
@@ -178,20 +162,6 @@
       }).join("");
     }
 
-    $("#subscribe-btn").addEventListener("click", function (e) { startCheckout(e.target, msg); });
-    $("#manage-billing").addEventListener("click", function (e) {
-      busy(e.target, true, "Opening...");
-      api("portal", { body: {} }).then(function (d) { location.href = d.url; })
-        .catch(function (err) { busy(e.target, false); show(msg, err.message, true); });
-    });
-    $("#redeem-form").addEventListener("submit", function (e) {
-      e.preventDefault();
-      var btn = e.target.querySelector("button");
-      busy(btn, true);
-      api("redeem", { body: { accessCode: e.target.accessCode.value } })
-        .then(function () { busy(btn, false); show(msg, "Access code accepted. All trainings are now free for you.", false); load(); })
-        .catch(function (err) { busy(btn, false); show(msg, err.message, true); });
-    });
     $("#logout-btn").addEventListener("click", function () {
       api("logout", { body: {} }).finally(function () { location.href = "trainings.html"; });
     });
@@ -290,22 +260,35 @@
     Promise.all([api("me"), api("catalog")]).then(function (res) {
       var user = res[0].user, provider = res[1].provider;
       var trainer = provider.trainerName ? provider.trainerName + (provider.trainerCredentials ? ", " + provider.trainerCredentials : "") : "Community Development Center";
+      var modInfo = {};
+      res[1].categories.forEach(function (cat) { cat.modules.forEach(function (m) { modInfo[m.id] = m; }); });
       var list = cid === "all" ? (user.completions || []).slice().sort(function (a, b) { return a.completedAt.localeCompare(b.completedAt); })
         : (user.completions || []).filter(function (c) { return c.id === cid; });
       if (!list.length) { $("#cert").innerHTML = '<p class="notice error">Certificate not found.</p>'; return; }
       $("#cert").innerHTML = list.map(function (c) {
-        return '<div class="certificate"><p class="center eyebrow">Community Development Center · Saint Paul, MN</p><h1>Certificate of Training Completion</h1>' +
+        var info = modInfo[c.moduleId] || {};
+        var meets = info.meets || [];
+        var topics = info.objectives || [];
+        return '<div class="certificate"><p class="center eyebrow">Community Development Center · Saint Paul, MN</p><h1>Continuing Education (CEU) Certificate</h1>' +
+          '<p class="center" style="margin-top:-4px;">ARMHS training for unlicensed staff · Minnesota Statutes, section 245I.05</p>' +
           '<p class="center">This certifies that</p><h2 class="center">' + esc(user.name) + "</h2>" +
-          (user.organization ? '<p class="center">' + esc(user.organization) + "</p>" : "") +
+          '<p class="center">' + esc([user.role, user.organization].filter(Boolean).join(" · ")) + "</p>" +
           '<p class="center">completed the training below and passed its competency check.</p><dl class="cert-grid">' +
-          "<dt>Training topic</dt><dd>" + esc(c.title) + "</dd>" +
-          "<dt>Requirement</dt><dd>" + esc(c.citation) + "</dd>" +
-          "<dt>Trainer</dt><dd>" + esc(trainer) + "</dd>" +
+          "<dt>Training</dt><dd>" + esc(c.title) + "</dd>" +
+          "<dt>Topics covered</dt><dd>" + (topics.length ? "<ul style=\"margin:0;padding-left:18px;\">" + topics.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : esc(c.title)) + "</dd>" +
+          "<dt>Training requirement documented</dt><dd>" + (meets.length ? meets.map(function (x) { return "Minn. Stat. " + esc(x); }).join("<br>") : esc(c.citation)) + "</dd>" +
+          "<dt>Trainer (name and credentials)</dt><dd>" + esc(trainer) + "</dd>" +
+          "<dt>Training provider</dt><dd>Community Development Center, 2233 University Avenue W, STE 320, Saint Paul, MN 55114</dd>" +
           "<dt>Date completed</dt><dd>" + esc(date(c.completedAt)) + " (started " + esc(date(c.startedAt)) + ")</dd>" +
           "<dt>Length of training</dt><dd>" + esc(hmm(c.creditedMinutes)) + " (hours:minutes of recorded study time, of up to " + esc(hmm(c.maxMinutes)) + ")</dd>" +
-          "<dt>Competency evaluation</dt><dd>Online knowledge assessment, score " + c.score + "% (80% required to pass)</dd>" +
+          "<dt>CEU hours earned</dt><dd>" + (c.creditedMinutes / 60).toFixed(2) + " hours toward the 30 hours every two years (245I.05, subd. 4(b))</dd>" +
+          "<dt>Competency evaluation</dt><dd>Online knowledge assessment graded by the training system, score " + c.score + "% (80% required to pass)" + (c.attempts > 1 ? ", passed on attempt " + c.attempts : "") + "</dd>" +
+          "<dt>Delivery method</dt><dd>Online, self-paced</dd>" +
           '<dt>Certificate ID</dt><dd class="mono">' + esc(c.id) + "</dd></dl>" +
-          '<div class="sig-row"><div>Trainer / training provider</div><div>Employer review (supervisor signature and date)</div></div></div>';
+          '<p class="hint">This certificate records the training documentation required by Minn. Stat. 245I.05, subd. 2: topics, trainee, trainer name and credentials, method of evaluating competency, date, and length in hours and minutes. ' +
+          "The employer decides whether this training meets its training plan (245I.05, subd. 1) and keeps this certificate in the staff person's personnel file (245I.07). " +
+          "These CEUs are for unlicensed ARMHS staff working under a mental health professional's treatment supervision (245I.04, 245I.06). They are not approved by a health-related licensing board for license renewal.</p>" +
+          '<div class="sig-row"><div>Trainee signature and date</div><div>Employer review: supervisor signature, credentials and date</div></div></div>';
       }).join("<br>");
     }).catch(function (e) {
       if (e.status === 401) { location.href = "trainings.html#account"; return; }
@@ -327,49 +310,39 @@
       $("#admin-panel").hidden = false;
       refresh();
     }
+    function csvDownload(rows, name) {
+      var csv = rows.map(function (r) { return r.map(function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }).join(","); }).join("\r\n");
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+      a.download = name + "-" + new Date().toISOString().slice(0, 10) + ".csv";
+      a.click();
+    }
     function refresh() {
-      admin("listCodes").then(function (d) {
-        $("#codes-body").innerHTML = d.codes.map(function (t) {
-          var status = t.revokedAt ? "Cancelled" : t.redeemedBy ? "Used by " + t.redeemedBy : "Unused";
-          return '<tr><td class="mono">' + esc(t.code) + "</td><td>" + esc(t.note) + "</td><td>" + esc(status) + "</td><td>" + esc(date(t.createdAt)) +
-            "</td><td>" + (t.revokedAt ? "" : '<button class="btn btn-outline" data-revoke="' + esc(t.code) + '">Cancel</button>') + "</td></tr>";
-        }).join("") || '<tr><td colspan="5">No codes yet.</td></tr>';
-      }).catch(function (e) { show(msg, e.message, true); });
       admin("listLearners").then(function (d) {
         window.__learners = d.learners;
-        $("#learners-body").innerHTML = d.learners.sort(function (a, b) { return a.name.localeCompare(b.name); }).map(function (l) {
+        $("#learners-body").innerHTML = d.learners.sort(function (a, b) { return b.createdAt.localeCompare(a.createdAt); }).map(function (l) {
           var mins = l.completions.filter(function (c) { return within(c.completedAt, 730); }).reduce(function (s, c) { return s + c.creditedMinutes; }, 0);
-          return "<tr><td>" + esc(l.name) + "<br><small>" + esc(l.email) + "</small></td><td>" + esc(l.organization) + "</td><td>" + esc(l.type) +
-            "</td><td>" + l.completions.length + "</td><td>" + esc(hm(mins)) + "</td><td>" +
-            (l.type === "employee" ? '<button class="btn btn-outline" data-emp="revokeEmployee" data-email="' + esc(l.email) + '">Remove access</button> ' : "") +
-            (l.employeeCode && l.type !== "employee" ? '<button class="btn btn-outline" data-emp="restoreEmployee" data-email="' + esc(l.email) + '">Restore access</button> ' : "") +
+          var paused = !l.access;
+          return "<tr><td>" + esc(l.name) + "<br><small>" + esc(l.email) + "</small></td><td>" + esc(l.organization) + (l.role ? "<br><small>" + esc(l.role) + "</small>" : "") +
+            "</td><td>" + esc(date(l.createdAt)) + "</td><td>" + (paused ? "Paused" : "Active") + "</td><td>" + l.completions.length + "</td><td>" + esc(hm(mins)) + "</td><td>" +
+            '<button class="btn btn-outline" data-access="' + (paused ? "restoreAccess" : "revokeAccess") + '" data-email="' + esc(l.email) + '">' + (paused ? "Restore access" : "Pause access") + "</button> " +
             '<button class="btn btn-outline" data-reset="' + esc(l.email) + '">Reset password</button></td></tr>';
-        }).join("") || '<tr><td colspan="6">No learners yet.</td></tr>';
+        }).join("") || '<tr><td colspan="7">No access requests yet.</td></tr>';
       }).catch(function (e) { show(msg, e.message, true); });
     }
 
     $("#admin-login").addEventListener("submit", function (e) {
       e.preventDefault();
       pw = e.target.password.value;
-      admin("listCodes").then(function () { sessionStorage.setItem("cdc-admin", pw); unlock(); })
+      admin("listLearners").then(function () { sessionStorage.setItem("cdc-admin", pw); unlock(); })
         .catch(function (err) { show(msg, err.message, true); });
     });
-    if (pw) admin("listCodes").then(unlock).catch(function () { sessionStorage.removeItem("cdc-admin"); });
+    if (pw) admin("listLearners").then(unlock).catch(function () { sessionStorage.removeItem("cdc-admin"); });
 
-    $("#codes-form").addEventListener("submit", function (e) {
-      e.preventDefault();
-      admin("createCodes", { count: e.target.count.value, note: e.target.note.value }).then(function (d) {
-        show(msg, "New code(s): " + d.codes.map(function (c) { return c.code; }).join(", ") + " — give one code to each employee.", false);
-        e.target.reset(); refresh();
-      }).catch(function (err) { show(msg, err.message, true); });
-    });
     document.addEventListener("click", function (e) {
       var t = e.target;
-      if (t.dataset.revoke && confirm("Cancel code " + t.dataset.revoke + "? Anyone who used it loses free access.")) {
-        admin("revokeCode", { code: t.dataset.revoke }).then(refresh).catch(function (err) { show(msg, err.message, true); });
-      }
-      if (t.dataset.emp) {
-        admin(t.dataset.emp, { email: t.dataset.email }).then(refresh).catch(function (err) { show(msg, err.message, true); });
+      if (t.dataset.access) {
+        admin(t.dataset.access, { email: t.dataset.email }).then(refresh).catch(function (err) { show(msg, err.message, true); });
       }
       if (t.dataset.reset && confirm("Reset the password for " + t.dataset.reset + "?")) {
         admin("resetPassword", { email: t.dataset.reset }).then(function (d) {
@@ -377,23 +350,28 @@
         }).catch(function (err) { show(msg, err.message, true); });
       }
     });
-    // Training log export: one row per completion, with the documentation fields 245I.05 subd. 2 requires.
+    $("#requests-btn").addEventListener("click", function () {
+      var rows = [["Name", "Email", "Organization", "Role", "Requested", "Access", "Trainings completed"]];
+      (window.__learners || []).forEach(function (l) {
+        rows.push([l.name, l.email, l.organization, l.role, l.createdAt.slice(0, 10), l.access ? "Active" : "Paused", l.completions.length]);
+      });
+      csvDownload(rows, "training-access-requests");
+    });
+    // Training log export: one row per completion, with the documentation fields 245I.05, subd. 2 requires.
     $("#export-btn").addEventListener("click", function () {
       api("catalog").then(function (cat) {
         var p = cat.provider;
         var trainer = p.trainerName ? p.trainerName + (p.trainerCredentials ? ", " + p.trainerCredentials : "") : "Community Development Center";
-        var rows = [["Trainee", "Email", "Organization", "Access type", "Training topic", "Requirement", "Trainer", "Competency evaluation", "Date completed", "Length (h:mm)", "Certificate ID"]];
+        var meets = {};
+        cat.categories.forEach(function (c) { c.modules.forEach(function (m) { meets[m.id] = (m.meets || []).join(" | "); }); });
+        var rows = [["Trainee", "Email", "Organization", "Role", "Training topic", "Requirement documented", "Trainer (name and credentials)", "Competency evaluation", "Date completed", "Length (h:mm)", "Certificate ID"]];
         (window.__learners || []).forEach(function (l) {
           l.completions.forEach(function (c) {
-            rows.push([l.name, l.email, l.organization, l.type, c.title, c.citation, trainer, "Online knowledge assessment, " + c.score + "% (80% to pass)",
+            rows.push([l.name, l.email, l.organization, l.role, c.title, meets[c.moduleId] || c.citation, trainer, "Online knowledge assessment, " + c.score + "% (80% to pass)",
               c.completedAt.slice(0, 10), hmm(c.creditedMinutes), c.id]);
           });
         });
-        var csv = rows.map(function (r) { return r.map(function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }).join(","); }).join("\r\n");
-        var a = document.createElement("a");
-        a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-        a.download = "training-log-" + new Date().toISOString().slice(0, 10) + ".csv";
-        a.click();
+        csvDownload(rows, "training-log");
       });
     });
   }
