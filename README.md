@@ -111,7 +111,7 @@ The route/credential-specific fields use the same show/hide pattern as the rest 
 
 **Categories** (defined in `netlify/content/index.mjs`)
 1. *Orientation & Annual Required Training*: vulnerable adult reporting, maltreatment of minors reporting, client rights/privacy/emergency procedures (the three annual ones), plus boundaries and readiness.
-2. *30-Hour Biennial Continuing Education (CEUs)*: ten modules (24 hours) that, with two years of the 3-hour annual refreshers (or1–or3), total 30 hours. Several of these also cover the 245I.05, subd. 3(c) pre-service topics and subd. 3(d) 90-day topics.
+2. *30-Hour Biennial Continuing Education*: ten modules (24 hours) that, with two years of the 3-hour annual refreshers (or1–or3), total 30 hours. Several of these also cover the 245I.05, subd. 3(c) pre-service topics and subd. 3(d) 90-day topics.
 
 **How each training maps to 245I.05** (`MEETS` and `REQUIREMENTS` in `netlify/content/index.mjs`): the catalog shows it, and every certificate prints the requirement(s) it documents. The 30-hour pre-service requirement (subd. 3(c)) is only partly covered: the four modules cover all five topics in about 10 hours, and the employer must document the rest.
 
@@ -131,7 +131,7 @@ No Stripe variables are needed while the trainings are free. The Stripe checkout
 
 **Local testing:** copy `.env.example` to `.env`, fill it in, then run `npm install` and `npx netlify dev`.
 
-**Before publishing, have a qualified professional review every module.** The content was drafted with AI from the statutes and DHS manual as of November 2026. Laws change: 256B.0623 service limits change Jan 1, 2027, and ARMHS licensing under 245I.22/245I.24 begins Jan 1, 2028. The trainings are labeled **CEUs for unlicensed ARMHS staff** (behavioral health practitioners, rehabilitation workers, clinical trainees, peer specialists) who work under a mental health professional's treatment supervision; they document the hours 245I.05 requires. They are **not** board-approved CEUs for license renewal, so licensed staff (e.g. an LICSW) still get those from a board-approved provider. The site and certificates say so.
+**Before publishing, have a qualified professional review every module.** The content was drafted with AI from the statutes and DHS manual as of November 2026. Laws change: 256B.0623 service limits change Jan 1, 2027, and ARMHS licensing under 245I.22/245I.24 begins Jan 1, 2028. The trainings are labeled **continuing education for unlicensed ARMHS staff** (behavioral health practitioners, rehabilitation workers, clinical trainees, peer specialists) who work under a mental health professional's treatment supervision; they document the hours 245I.05 requires. They are **not** board-approved CEUs for license renewal, so licensed staff (e.g. an LICSW) still get those from a board-approved provider. The site and certificates say so.
 
 ## Things intentionally left out
 

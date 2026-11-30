@@ -269,7 +269,7 @@
         var info = modInfo[c.moduleId] || {};
         var meets = info.meets || [];
         var topics = info.objectives || [];
-        return '<div class="certificate"><p class="center eyebrow">Community Development Center · Saint Paul, MN</p><h1>Continuing Education (CEU) Certificate</h1>' +
+        return '<div class="certificate"><p class="center eyebrow">Community Development Center · Saint Paul, MN</p><h1>Continuing Education Certificate</h1>' +
           '<p class="center" style="margin-top:-4px;">ARMHS training for unlicensed staff · Minnesota Statutes, section 245I.05</p>' +
           '<p class="center">This certifies that</p><h2 class="center">' + esc(user.name) + "</h2>" +
           '<p class="center">' + esc([user.role, user.organization].filter(Boolean).join(" · ")) + "</p>" +
@@ -281,13 +281,13 @@
           "<dt>Training provider</dt><dd>Community Development Center, 2233 University Avenue W, STE 320, Saint Paul, MN 55114</dd>" +
           "<dt>Date completed</dt><dd>" + esc(date(c.completedAt)) + " (started " + esc(date(c.startedAt)) + ")</dd>" +
           "<dt>Length of training</dt><dd>" + esc(hmm(c.creditedMinutes)) + " (hours:minutes of recorded study time, of up to " + esc(hmm(c.maxMinutes)) + ")</dd>" +
-          "<dt>CEU hours earned</dt><dd>" + (c.creditedMinutes / 60).toFixed(2) + " hours toward the 30 hours every two years (245I.05, subd. 4(b))</dd>" +
+          "<dt>Continuing education hours</dt><dd>" + (c.creditedMinutes / 60).toFixed(2) + " hours toward the 30 hours every two years (245I.05, subd. 4(b))</dd>" +
           "<dt>Competency evaluation</dt><dd>Online knowledge assessment graded by the training system, score " + c.score + "% (80% required to pass)" + (c.attempts > 1 ? ", passed on attempt " + c.attempts : "") + "</dd>" +
           "<dt>Delivery method</dt><dd>Online, self-paced</dd>" +
           '<dt>Certificate ID</dt><dd class="mono">' + esc(c.id) + "</dd></dl>" +
           '<p class="hint">This certificate records the training documentation required by Minn. Stat. 245I.05, subd. 2: topics, trainee, trainer name and credentials, method of evaluating competency, date, and length in hours and minutes. ' +
           "The employer decides whether this training meets its training plan (245I.05, subd. 1) and keeps this certificate in the staff person's personnel file (245I.07). " +
-          "These CEUs are for unlicensed ARMHS staff working under a mental health professional's treatment supervision (245I.04, 245I.06). They are not approved by a health-related licensing board for license renewal.</p>" +
+          "This continuing education is for unlicensed ARMHS staff working under a mental health professional's treatment supervision (245I.04, 245I.06). It is not board-approved continuing education (CEUs) for license renewal.</p>" +
           '<div class="sig-row"><div>Trainee signature and date</div><div>Employer review: supervisor signature, credentials and date</div></div></div>';
       }).join("<br>");
     }).catch(function (e) {

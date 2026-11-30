@@ -24,9 +24,9 @@ export const CATEGORIES = [
   },
   {
     id: "ce30",
-    title: "30-Hour Biennial Continuing Education (CEUs)",
+    title: "30-Hour Biennial Continuing Education",
     description:
-      "CEUs for unlicensed ARMHS staff working under a mental health professional's treatment supervision. Every staff person qualified under 245I.04 who is not a mental health professional needs 30 hours of training every two years. These modules plus two years of the annual refreshers add up to 30 hours.",
+      "Continuing education for unlicensed ARMHS staff working under a mental health professional's treatment supervision. Every staff person qualified under 245I.04 who is not a mental health professional needs 30 hours of training every two years. These modules plus two years of the annual refreshers add up to 30 hours.",
     citation: "Minn. Stat. 245I.05, subd. 4(b)",
   },
 ];
