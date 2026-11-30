@@ -97,7 +97,19 @@
         name: f.name.value, email: f.email.value, password: f.password.value,
         organization: f.organization.value, role: f.role.value,
       } }).then(function () {
-        location.href = "training-portal.html?welcome=1";
+        // Also send the request through Netlify Forms so the admin gets an email.
+        // The request is already saved, so a failure here must not block the learner.
+        var note = new URLSearchParams({
+          "form-name": "training-access-request",
+          "Name": f.name.value, "Email": f.email.value,
+          "Organization": f.organization.value, "Role": f.role.value,
+          "Approve at": location.origin + "/training-admin.html",
+        });
+        var done = function () { location.href = "training-portal.html?welcome=1"; };
+        var timer = setTimeout(done, 4000);
+        fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: note.toString() })
+          .catch(function () {})
+          .then(function () { clearTimeout(timer); done(); });
       }).catch(function (err) { busy(btn, false); show(msg, err.message, true); });
     });
 

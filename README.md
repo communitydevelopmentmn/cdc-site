@@ -32,12 +32,12 @@ The header (logo + name/location on the far left, page nav centered, phone + "Ma
 
 ## Turning on the forms
 
-There are four Netlify Forms on the site now: the referral form on `contact.html` ("assessment-request"), plus three job application forms on `careers.html` — "application-front-desk", "application-mhp", and "application-supervisor". Whenever a form is added or changed, Netlify needs a rescan:
+There are five Netlify Forms on the site now: the referral form on `contact.html` ("assessment-request"), the training access-request alert on `trainings.html` ("training-access-request", hidden; it just emails you when someone requests training access), plus three job application forms on `careers.html` — "application-front-desk", "application-mhp", and "application-supervisor". Whenever a form is added or changed, Netlify needs a rescan:
 
 1. In the Netlify dashboard, go to **Forms** in the sidebar and click **Enable form detection** (off by default on new projects — skip this step if you already turned it on).
-2. Trigger a fresh deploy: **Deploys → Trigger deploy → Deploy project without cache**, so Netlify actually rescans the pages and registers every form. All four should then show up listed under Forms.
+2. Trigger a fresh deploy: **Deploys → Trigger deploy → Deploy project without cache**, so Netlify actually rescans the pages and registers every form. All five should then show up listed under Forms.
 
-Then, for **each** of the four forms, go to **Project configuration → Notifications → Form submission notifications → Add notification → Email notification**, choose "New form submission," pick that specific form from the dropdown, and enter the inbox that should receive it (e.g. `admin@communitydevelopment.center` for all of them, or a different inbox per role if you'd rather route applications separately) — this is free. Test each one by submitting the live form once and confirming both the on-page "thank you" message and the actual email arrive.
+Then, for **each** of the five forms, go to **Project configuration → Notifications → Form submission notifications → Add notification → Email notification**, choose "New form submission," pick that specific form from the dropdown, and enter the inbox that should receive it (e.g. `admin@communitydevelopment.center` for all of them, or a different inbox per role if you'd rather route applications separately) — this is free. Test each one by submitting the live form once and confirming both the on-page "thank you" message and the actual email arrive.
 
 The notification email itself won't contain the resume as a file — Netlify links to it instead. Open the submission in **Forms → [form name] → the individual submission** in your Netlify dashboard to download the attached resume.
 
@@ -100,7 +100,7 @@ The route/credential-specific fields use the same show/hide pattern as the rest 
 
 ## ARMHS training portal (free, by email request)
 
-`trainings.html` (the **Training** tab) offers online ARMHS staff training **free of charge**. Anyone interested requests access by entering their name, email, organization and role. Access is granted right away, and an admin can pause it at any time from `training-admin.html`.
+`trainings.html` (the **Training** tab) offers online ARMHS staff training **free of charge**. Anyone interested requests access by entering their name, email, organization and role. Each request waits as **Pending** until an admin clicks **Approve** on `training-admin.html`; the admin also gets an email (Netlify form "training-access-request", set up its notification like the other forms) and should email the person once approved. Access can be paused at any time.
 
 **Pages**
 - `trainings.html`: public catalog (two categories), a table matching each training to its Minn. Stat. 245I.05 requirement, and the request-access / log-in form

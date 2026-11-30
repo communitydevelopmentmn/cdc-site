@@ -204,6 +204,18 @@
           <div id="auth-msg" class="notice"></div>
         </div>
 
+        <!-- Hidden Netlify form: lets Netlify email the admin about each new access request.
+             training.js submits it after a request is saved. Never shown to visitors. -->
+        <form name="training-access-request" data-netlify="true" netlify-honeypot="bot-field" hidden>
+          <input type="hidden" name="form-name" value="training-access-request">
+          <input name="bot-field">
+          <input name="Name">
+          <input name="Email">
+          <input name="Organization">
+          <input name="Role">
+          <input name="Approve at">
+        </form>
+
         <div class="form-card" id="signed-in" hidden>
           <h3>Welcome back, <span id="signed-in-name"></span></h3>
           <p>You're signed in.</p>
