@@ -11,6 +11,10 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default async (req) => {
   if (req.method !== "POST") return fail("Method not allowed", 405);
+  // Without SESSION_SECRET no one can stay signed in; stop before saving anything.
+  if (!process.env.SESSION_SECRET) {
+    return fail("Training sign-up isn't available yet. Please try again later or email admin@communitydevelopment.center.", 503);
+  }
   const action = new URL(req.url).pathname.split("/").pop();
   const b = await body(req);
 
