@@ -117,3 +117,8 @@ input[type="password"] {
   section { padding: 0; }
   .certificate { border-width: 2px; outline: none; page-break-after: always; }
 }
+
+/* Training videos at the top of a lesson */
+.lesson-video { margin: 12px 0 24px; }
+.lesson-video video { width: 100%; aspect-ratio: 16 / 9; background: #1F3B36; border-radius: var(--radius); display: block; }
+.lesson-video figcaption { font-size: 0.85rem; color: var(--text-muted); margin-top: 6px; }

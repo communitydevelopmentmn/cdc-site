@@ -119,8 +119,31 @@ export function requirements() {
 }
 
 // Lesson for an authorized learner: everything except the answer key.
+// Narrated training videos (MP4 + WebVTT captions) in /training-videos/, shown at the top of
+// each module's lesson page. Keyed by module id; a module may have more than one video.
+export const VIDEOS = {
+  or1: [{ file: "or1-1-vulnerable-adult-reporting", title: "Vulnerable Adult Maltreatment Reporting" }],
+  or2: [{ file: "or2-1-maltreatment-of-minors", title: "Maltreatment of Minors: Mandated Reporting" }],
+  or3: [
+    { file: "or3-1-client-rights", title: "Client Rights in ARMHS" },
+    { file: "or3-2-privacy-emergencies", title: "Health Records Privacy and Emergency Procedures" },
+  ],
+  or4: [{ file: "or4-1-boundaries-readiness", title: "Professional Boundaries and Readiness" }],
+  ce1: [{ file: "ce1-1-standards-documentation", title: "ARMHS Service Standards and Documentation" }],
+  ce2: [{ file: "ce2-1-skill-building", title: "Rehabilitation Skill-Building Methods" }],
+  ce3: [{ file: "ce3-1-mental-illness-recovery", title: "Mental Illness, Recovery and Resiliency" }],
+  ce4: [{ file: "ce4-1-crisis-deescalation", title: "Crisis Prevention, De-escalation and Suicide Risk" }],
+  ce5: [{ file: "ce5-1-co-occurring", title: "Co-Occurring Substance Use Disorders" }],
+  ce6: [{ file: "ce6-1-medications", title: "Psychotropic Medications and Tardive Dyskinesia" }],
+  ce7: [{ file: "ce7-1-trauma-informed-care", title: "Trauma-Informed Care and Secondary Trauma" }],
+  ce8: [{ file: "ce8-1-culturally-responsive", title: "Culturally Responsive Practice" }],
+  ce9: [{ file: "ce9-1-ethics-safety", title: "Ethics, Boundaries and Community-Based Safety" }],
+  ce10: [{ file: "ce10-1-housing-benefits", title: "Housing Stability and Benefits Navigation" }],
+};
+
 export function lesson(m) {
   return {
+    videos: (VIDEOS[m.id] || []).map((v) => ({ title: v.title, src: `/training-videos/${v.file}.mp4`, captions: `/training-videos/${v.file}.vtt` })),
     id: m.id,
     category: m.category,
     title: m.title,

@@ -240,6 +240,11 @@
         '<span class="eyebrow">' + esc(m.category === "orientation" ? "Orientation & Annual Required" : "30-Hour Biennial CE") + "</span>" +
         "<h1>" + esc(m.title) + "</h1><p>" + esc(m.summary) + '</p><p class="cite">' + esc(m.citation) + " · " + esc(m.frequency) + "</p>" +
         '<div class="callout"><h4>Learning objectives</h4><ul>' + m.objectives.map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") + "</ul></div>" +
+        ((m.videos || []).length ? "<h2>Watch first</h2>" + m.videos.map(function (v) {
+          return '<figure class="lesson-video"><video controls preload="metadata" playsinline src="' + esc(v.src) + '">' +
+            '<track kind="captions" srclang="en" label="English" src="' + esc(v.captions) + '" default>' +
+            "Your browser can't play this video.</video><figcaption>" + esc(v.title) + " · captions available (CC)</figcaption></figure>";
+        }).join("") : "") +
         m.sections.map(function (s) { return "<h2>" + esc(s.heading) + "</h2>" + s.html; }).join("") +
         (m.activities.length ? "<h2>Practice activities</h2><p>Work through each scenario and write your response. Your answers stay on this device; bring them to supervision if you'd like feedback.</p>" +
           m.activities.map(function (a, i) {
@@ -256,6 +261,10 @@
           return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + "</a></li>";
         }).join("") + "</ul>" : "");
 
+      // Watching a training video counts as active study time.
+      root.querySelectorAll("video").forEach(function (v) {
+        v.addEventListener("timeupdate", function () { if (!v.paused) lastActivity = Date.now(); });
+      });
       root.querySelectorAll("textarea[data-act]").forEach(function (t) {
         t.addEventListener("input", function () { localStorage.setItem("cdc-act-" + m.id + "-" + t.dataset.act, t.value); });
       });
