@@ -83,7 +83,7 @@ export default {
 <li><strong>Productivity pressure.</strong> If you are told to document in ways you believe are inaccurate, do not comply. Raise it with your supervisor, your agency's compliance officer, or outside authorities.</li>
 </ul>
 <h4>Consequences of Medicaid fraud</h4>
-<p>Minnesota takes Medicaid fraud seriously. In 2025, for example, DHS terminated the Medicaid Housing Stabilization Services program after its Office of Inspector General identified large-scale fraud. Under Minn. Stat. 256B.064, DHS can sanction providers for fraud, theft or abuse, including a pattern of false claims, through actions such as recovering payments, withholding or suspending payments, fines, and suspension or termination from Medical Assistance. Individual staff involved in fraud can also face criminal prosecution under state and federal law, repayment, loss of employment and exclusion from working in publicly funded health programs. "My supervisor told me to" is not a defense for falsifying records.</p>
+<p>Minnesota takes Medicaid fraud seriously, and the DHS Office of Inspector General investigates falsified claims, double billing and billing for services that were not provided. Under Minn. Stat. 256B.064, DHS can sanction providers for fraud, theft or abuse, including a pattern of false claims, through actions such as recovering payments, withholding or suspending payments, fines, and suspension or termination from Medical Assistance. Individual staff involved in fraud can also face criminal prosecution under state and federal law, repayment, loss of employment and exclusion from working in publicly funded health programs. "My supervisor told me to" is not a defense for falsifying records.</p>
 <p>Accurate documentation also protects clients. Notes follow people through the system, inform treatment decisions and determine whether services continue. False notes can hide a client's real needs.</p>`,
     },
     {
@@ -286,7 +286,6 @@ export default {
     { label: "Minn. Stat. 169.475 (Use of wireless communications device while driving)", url: "https://www.revisor.mn.gov/statutes/cite/169.475" },
     { label: "Minnesota DHS: Adult protection and MAARC", url: "https://mn.gov/dhs/people-we-serve/adults/services/adult-protection/" },
     { label: "Minnesota DHS Office of Inspector General: Fraud investigations", url: "https://mn.gov/dhs/general-public/office-of-inspector-general/fraud-investigations/" },
-    { label: "Minnesota DHS: Housing Stabilization Services program termination FAQ", url: "https://mn.gov/dhs/housing-stabilization-services-termination" },
     { label: "988 Suicide & Crisis Lifeline", url: "https://988lifeline.org/" },
   ],
 };

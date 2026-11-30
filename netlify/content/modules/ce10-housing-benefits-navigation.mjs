@@ -71,7 +71,7 @@ export default {
 <li><strong>Legal help for tenants:</strong> HOME Line offers a free tenant hotline in several languages; LawHelpMN.org lists Legal Aid and other free legal services. Encourage clients to call as soon as they receive a notice.</li>
 <li><strong>Emergency and ongoing assistance:</strong> Emergency Assistance and the Housing Support program are among the programs a client can apply for through MNbenefits.mn.gov or their county or Tribal human services agency.</li>
 </ul>
-<div class="callout"><strong>Verify before you name it.</strong> Programs change. Minnesota's Medical Assistance Housing Stabilization Services program ended October 31, 2025, after DHS terminated it because of fraud, so it is no longer available for new or continuing services. Before telling a client about any program, check its current status on mn.gov or the county website, and check eligibility rules yourself. Do not promise a client they will qualify.</div>`,
+<div class="callout"><strong>Verify before you name it.</strong> Programs change, close or change their eligibility rules. Before telling a client about any program, check its current status on mn.gov or the county website, and check eligibility rules yourself. Do not promise a client they will qualify.</div>`,
     },
     {
       heading: "Benefits navigation as a skill: Medical Assistance renewals and SNAP",
@@ -184,7 +184,7 @@ export default {
         "Only mention programs on printed brochures",
       ],
       answer: 1,
-      explain: "Programs change; for example, Housing Stabilization Services ended in October 2025.",
+      explain: "Programs change, close and change eligibility rules, so always verify a program on an official source before naming it to a client.",
     },
     {
       q: "Which is the best way to teach an MA renewal?",
@@ -246,7 +246,6 @@ export default {
     { label: "Minn. Stat. 245I.05 (Training required)", url: "https://www.revisor.mn.gov/statutes/cite/245I.05" },
     { label: "Minn. Stat. 256B.0623 (ARMHS; services not covered)", url: "https://www.revisor.mn.gov/statutes/cite/256B.0623" },
     { label: "Minn. Stat. 504B.321 (Eviction; notice for nonpayment of rent)", url: "https://www.revisor.mn.gov/statutes/cite/504B.321" },
-    { label: "Minnesota DHS: Housing Stabilization Services program termination FAQ", url: "https://mn.gov/dhs/housing-stabilization-services-termination" },
     { label: "Hennepin County: Coordinated Entry homeless assistance", url: "https://www.hennepincounty.gov/services/assistance/homelessness/coordinated-entry-homeless-assistance" },
     { label: "HOME Line tenant hotline", url: "https://homelinemn.org/" },
     { label: "LawHelpMN", url: "https://www.lawhelpmn.org/" },
