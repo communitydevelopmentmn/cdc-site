@@ -98,6 +98,41 @@ The route/credential-specific fields use the same show/hide pattern as the rest 
 
 **Please double-check this against current Minnesota DHS guidance before relying on it.** I built these qualification routes and fields from the ARMHS practitioner/MHP explanation you pasted into our conversation — I wasn't able to independently verify it against a live DHS source myself. Treat what applicants fill in here as a first-pass screening aid, not a compliance determination; your actual hiring/credentialing review should still confirm each candidate's qualification against the current rule text.
 
+## ARMHS training portal (free, by email request)
+
+`trainings.html` (the **Training** tab) offers online ARMHS staff training **free of charge**. Anyone interested requests access by entering their name, email, organization and role. Access is granted right away, and an admin can pause it at any time from `training-admin.html`.
+
+**Pages**
+- `trainings.html`: public catalog (two categories), a table matching each training to its Minn. Stat. 245I.05 requirement, and the request-access / log-in form
+- `training-portal.html`: a learner's dashboard: hours toward 30 in the last 24 months, annual trainings due, start or continue modules, certificates
+- `training-module.html?id=...`: the lesson, practice activities, and the graded competency check
+- `training-certificate.html?c=...`: printable certificate for each completed training (`?c=all` prints the learner's full training record)
+- `training-admin.html`: list of access requests (name, email, organization, role), pause or restore access, reset passwords, download the access-request list and the training log (CSV). Not linked anywhere; bookmark it.
+
+**Categories** (defined in `netlify/content/index.mjs`)
+1. *Orientation & Annual Required Training*: vulnerable adult reporting, maltreatment of minors reporting, client rights/privacy/emergency procedures (the three annual ones), plus boundaries and readiness.
+2. *30-Hour Biennial Continuing Education*: ten modules (24 hours) that, with two years of the 3-hour annual refreshers (or1–or3), total 30 hours. Several of these also cover the 245I.05, subd. 3(c) pre-service topics and subd. 3(d) 90-day topics.
+
+**How each training maps to 245I.05** (`MEETS` and `REQUIREMENTS` in `netlify/content/index.mjs`): the catalog shows it, and every certificate prints the requirement(s) it documents. The 30-hour pre-service requirement (subd. 3(c)) is only partly covered: the four modules cover all five topics in about 10 hours, and the employer must document the rest.
+
+**Certificates** record everything 245I.05, subd. 2 requires (topics covered, trainee, trainer name and credentials, competency evaluation method and score, date, length in hours and minutes), plus the trainee's role and organization, the requirement documented, and signature lines for the trainee and the employer's reviewer.
+
+**How it works.** Course text and quiz answer keys live in `netlify/content/modules/*.mjs`. They are served only through the `/api/training/*` Netlify Functions to signed-in learners with access, and `netlify.toml` blocks the raw files from being downloaded. Accounts and training records are stored in **Netlify Blobs** (built in, no database to set up). Quizzes are graded on the server, need 80% to pass, and reveal answers only after passing. Learners are credited the study time actually recorded on the lesson page (one-minute heartbeats while active), capped at the module's length.
+
+**Setup before going live** (Netlify: *Project configuration → Environment variables*)
+
+| Variable | What to put |
+| --- | --- |
+| `SESSION_SECRET` | Any long random string (40+ characters). Signs login cookies. |
+| `ADMIN_PASSWORD` | Password for `training-admin.html`. |
+| `TRAINER_NAME`, `TRAINER_CREDENTIALS` | The qualified person responsible for the training content, printed on every certificate (e.g. your clinical supervisor and their license). **Required for the certificates to meet 245I.05, subd. 2.** |
+
+No Stripe variables are needed while the trainings are free. The Stripe checkout, webhook and employee access-code code is still in `netlify/functions/` (unused), so paid access can be switched back on later.
+
+**Local testing:** copy `.env.example` to `.env`, fill it in, then run `npm install` and `npx netlify dev`.
+
+**Before publishing, have a qualified professional review every module.** The content was drafted with AI from the statutes and DHS manual as of November 2026. Laws change: 256B.0623 service limits change Jan 1, 2027, and ARMHS licensing under 245I.22/245I.24 begins Jan 1, 2028. The trainings are labeled **continuing education for unlicensed ARMHS staff** (behavioral health practitioners, rehabilitation workers, clinical trainees, peer specialists) who work under a mental health professional's treatment supervision; they document the hours 245I.05 requires. They are **not** board-approved CEUs for license renewal, so licensed staff (e.g. an LICSW) still get those from a board-approved provider. The site and certificates say so.
+
 ## Things intentionally left out
 
 - No mention of therapy or clinical treatment anywhere on the site, per your instruction — ARMHS is described as rehabilitative/educational, not clinical.
