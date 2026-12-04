@@ -635,3 +635,24 @@ fieldset legend {
 .stat { text-align: center; }
 .stat .num { font-family: var(--font-heading); font-size: 2.2rem; font-weight: 800; color: var(--accent); }
 .stat .label { color: var(--text-muted); font-size: 0.9rem; }
+
+/* Notice of Privacy Practices page */
+.footer-bottom a { color: inherit; text-decoration: underline; }
+.npp { display: grid; grid-template-columns: 260px 1fr; gap: 48px; align-items: start; }
+.npp-toc { position: sticky; top: 96px; border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+.npp-toc h4 { margin: 0 0 10px; font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; }
+.npp-toc ol { margin: 0; padding-left: 18px; font-size: .9rem; line-height: 1.5; }
+.npp-toc li { margin: 6px 0; }
+.npp-body { max-width: 760px; }
+.npp-body h2 { margin: 40px 0 12px; font-size: 1.45rem; scroll-margin-top: 96px; }
+.npp-body h3 { margin: 26px 0 8px; font-size: 1.1rem; }
+.npp-body p, .npp-body li { line-height: 1.7; }
+.npp-body ul { padding-left: 22px; }
+.npp-body li { margin: 6px 0; }
+.npp-callout { border-left: 4px solid currentColor; padding: 14px 18px; border-radius: 6px; background: rgba(0,0,0,.04); }
+.npp-table { display: grid; gap: 16px; margin-top: 12px; }
+.npp-row { border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+.npp-row h4 { margin: 0 0 6px; }
+.npp-row p { margin: 0; overflow-wrap: anywhere; }
+.npp-copy { margin-top: 36px; font-style: italic; }
+@media (max-width: 900px) { .npp { grid-template-columns: 1fr; gap: 24px; } .npp-toc { position: static; } }
