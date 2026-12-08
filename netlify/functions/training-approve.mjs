@@ -28,8 +28,8 @@ export default async (req) => {
   user.freeAccess.revokedAt = null;
   user.approve = null; // one use only
   await saveUser(user);
-  const emailed = await emailApproved(req, user);
-  return json({ ok: true, emailed, request: { ...who, status: "free" } });
+  const email = await emailApproved(req, user);
+  return json({ ok: true, emailed: email === "sent", email, request: { ...who, status: "free" } });
 };
 
 export const config = { path: "/api/training/approve" };

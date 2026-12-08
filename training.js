@@ -34,6 +34,12 @@
   function hmm(minutes) { minutes = Math.round(minutes || 0); return Math.floor(minutes / 60) + ":" + String(minutes % 60).padStart(2, "0"); }
   function date(iso) { return iso ? new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) : ""; }
   function show(el, msg, isError) { if (!el) return; el.textContent = msg || ""; el.classList.toggle("error", !!isError); }
+  // What the admin sees about the "you're approved" email to the learner.
+  function approvalEmailNote(status) {
+    if (status === "sent") return "They've been emailed that they're approved, with a link to start their trainings.";
+    if (status === "failed") return "The approval email could not be sent. Use \"Email sign-in link\" on the admin page to try again, or contact them yourself.";
+    return "Automatic emails aren't set up on the website yet (RESEND_API_KEY and EMAIL_FROM in Netlify), so they were NOT notified. Contact them yourself.";
+  }
   function param(name) { return new URLSearchParams(location.search).get(name); }
   function busy(btn, on, label) {
     if (!btn) return;
@@ -150,7 +156,7 @@
       busy(e.target, true, "Approving...");
       api("approve", { body: params }).then(function (d) {
         e.target.hidden = true;
-        show(msg, "Approved. " + (d.emailed ? d.request.name + " has been emailed a sign-in link." : "Email " + d.request.name + " to let them know they can request a sign-in link from the Training page (automatic emails aren't set up yet)."), false);
+        show(msg, "Approved " + d.request.name + ". " + approvalEmailNote(d.email), d.email === "not-configured" || d.email === "failed");
         history.replaceState(null, "", location.pathname);
       }).catch(function (err) { busy(e.target, false); show(msg, err.message, true); });
     });
@@ -377,7 +383,7 @@
       a.click();
     }
     function refresh() {
-      admin("listLearners").then(function (d) {
+      return admin("listLearners").then(function (d) {
         window.__learners = d.learners;
         $("#learners-body").innerHTML = d.learners.sort(function (a, b) { return b.createdAt.localeCompare(a.createdAt); }).map(function (l) {
           var mins = l.completions.filter(function (c) { return within(c.completedAt, 730); }).reduce(function (s, c) { return s + c.creditedMinutes; }, 0);
@@ -406,8 +412,9 @@
       var t = e.target;
       if (t.dataset.access) {
         admin(t.dataset.access, { email: t.dataset.email }).then(function (d) {
-          if (t.dataset.access === "approveAccess") show(msg, "Approved " + t.dataset.email + (d.emailed ? ". They've been emailed a sign-in link." : ". Automatic email isn't set up, so let them know yourself."), false);
-          refresh();
+          var done = t.dataset.access === "approveAccess" ? "Approved " : t.dataset.access === "restoreAccess" ? "Restored access for " : "Paused access for ";
+          var note = d.email === "none" || t.dataset.access === "revokeAccess" ? "" : " " + approvalEmailNote(d.email);
+          refresh().then(function () { show(msg, done + t.dataset.email + "." + note, d.email === "not-configured" || d.email === "failed"); });
         }).catch(function (err) { show(msg, err.message, true); });
       }
       if (t.dataset.signin) {

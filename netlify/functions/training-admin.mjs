@@ -55,7 +55,9 @@ export default async (req) => {
       const u = await getUser(b.email);
       if (!u) return fail("Learner not found.", 404);
       u.freeAccess = u.freeAccess || { requestedAt: u.createdAt, approvedAt: null, revokedAt: null };
-      const firstApproval = !u.freeAccess.approvedAt && b.action !== "revokeAccess";
+      // Tell the learner on first approval, and when paused access is restored.
+      const wasPaused = !!u.freeAccess.revokedAt;
+      const notify = b.action !== "revokeAccess" && (!u.freeAccess.approvedAt || wasPaused);
       if (b.action === "revokeAccess") {
         u.freeAccess.revokedAt = new Date().toISOString();
       } else {
@@ -64,8 +66,8 @@ export default async (req) => {
         u.approve = null; // the emailed approve link is no longer needed
       }
       await saveUser(u);
-      const emailed = firstApproval ? await emailApproved(req, u) : false;
-      return json({ ok: true, emailed });
+      const email = notify ? await emailApproved(req, u, wasPaused && b.action === "restoreAccess") : "none";
+      return json({ ok: true, emailed: email === "sent", email });
     }
     case "sendSigninLink": {
       const u = await getUser(b.email);
