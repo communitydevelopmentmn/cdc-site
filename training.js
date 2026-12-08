@@ -88,10 +88,16 @@
       });
     });
 
+    // "I have read how these trainings work": if it's skipped, highlight the box and bring it into view.
+    var agree = $("#su-agree"), agreeBox = agree.closest(".agree-box");
+    function flagAgree() { agreeBox.classList.add("needs-check"); agreeBox.scrollIntoView({ block: "center", behavior: "smooth" }); }
+    agree.addEventListener("invalid", flagAgree);
+    agree.addEventListener("change", function () { agreeBox.classList.remove("needs-check"); if (agree.checked) show(msg, ""); });
+
     $("#signup-form").addEventListener("submit", function (e) {
       e.preventDefault();
       var f = e.target, btn = f.querySelector("button[type=submit]");
-      if (!f.agree.checked) { show(msg, "Please confirm you have read how these trainings work.", true); return; }
+      if (!f.agree.checked) { flagAgree(); f.agree.focus(); show(msg, "Please check the box that says you have read how these trainings work, then press Request free access.", true); return; }
       busy(btn, true, "Requesting access...");
       // The server saves the request and emails the admin an Approve link.
       api("request", { body: {

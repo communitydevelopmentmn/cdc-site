@@ -180,10 +180,13 @@
                 </select>
               </div>
             </div>
-            <div class="checkbox-row form-group">
-              <input type="checkbox" id="su-agree" name="agree">
-              <label for="su-agree">I've read how these trainings work, including that time is credited as recorded and that this continuing education is for unlicensed ARMHS staff, not license renewal. Community Development Center may contact me by email about these trainings.</label>
-            </div>
+            <label class="agree-box form-group" for="su-agree">
+              <input type="checkbox" id="su-agree" name="agree" required>
+              <span>
+                <strong>Check this box: I have read how these trainings work.</strong>
+                <span class="agree-detail">Time is credited as recorded. This continuing education is for unlicensed ARMHS staff, not license renewal. Community Development Center may email me about these trainings.</span>
+              </span>
+            </label>
             <button type="submit" class="btn btn-primary btn-block">Request free access</button>
           </form>
 

@@ -122,3 +122,11 @@ input[type="password"] {
 .lesson-video { margin: 12px 0 24px; }
 .lesson-video video { width: 100%; aspect-ratio: 16 / 9; background: #1F3B36; border-radius: var(--radius); display: block; }
 .lesson-video figcaption { font-size: 0.85rem; color: var(--text-muted); margin-top: 6px; }
+
+/* "I have read how these trainings work" on the access request form: a large, obvious checkbox */
+.agree-box { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border: 2px solid var(--accent); border-radius: var(--radius); background: #EEF6F1; cursor: pointer; }
+.agree-box input[type=checkbox] { width: 24px; height: 24px; flex: 0 0 24px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.agree-box strong { display: block; color: var(--text); font-size: 0.98rem; margin-bottom: 4px; }
+.agree-detail { display: block; font-weight: 400; font-size: 0.86rem; color: var(--text-muted); }
+.agree-box:has(input:checked) { background: #DDEFE3; }
+.agree-box.needs-check { border-color: #B3261E; background: #FCEDEC; }
